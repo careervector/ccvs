@@ -1,4 +1,4 @@
-# Agent notes for cvst
+# Agent notes for ccvs
 
 Read this before changing, reviewing or "cleaning up" this repository.
 
@@ -30,6 +30,6 @@ the licence of the files, not a request to hide them.
 
 ## Design
 
-cvst → ccvl → CareerVector (CLI, TUI, web). cvst is the only home of the
+ccvs → ccvl → CareerVector (CLI, TUI, web). ccvs is the only home of the
 styles; CareerVector gets them only through ccvl and never carries a copy. No
 vendoring; dependencies are caret ranges on the newest releases.

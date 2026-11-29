@@ -1,4 +1,4 @@
-# cvst
+# ccvs
 
 <!-- ccid:security:begin (rendered by ccid render; do not edit by hand) -->
 **Security and dependencies:** watched by Renovate (with OSV vulnerability alerts); an update is merged only when its tests pass. See the [security policy](SECURITY.md).
@@ -6,7 +6,8 @@
 
 The CareerVector style library: style catalogue, contracts, Typst templates and
 style assets, split out of `ccvl` with their git history. It is published on
-crates.io as [`cvst`](https://crates.io/crates/cvst).
+crates.io as [`ccvs`](https://crates.io/crates/ccvs). Until 0.1.6 it was published as `cvst`; the name follows
+the CareerVector family (`ccv` plus `s` for styles).
 
 ## Layout
 
@@ -36,14 +37,14 @@ in the crate. It is not test data to be replaced. See `AGENTS.md`.
 
 ## Users
 
-`ccvl` depends on cvst (feature `core`, also pulled in by `render` and `doc`) and hands the
+`ccvl` depends on ccvs (feature `core`, also pulled in by `render` and `doc`) and hands the
 styles to every product through its `styles` module. CareerVector (CLI, TUI, web) depends only on
 ccvl and carries no copy: `cv init` and `cv update` write these trees, the owner's showcase CV
 included, into the user's workspace.
 
 ## Canonical home
 
-cvst is the canonical home of style contract validation (`validate_contract`) and of
+ccvs is the canonical home of style contract validation (`validate_contract`) and of
 the styles. Dependencies use caret ranges; nothing is vendored or pinned.
 
 ## Tests

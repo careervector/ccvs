@@ -24,6 +24,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
+name = "ccvs"
+version = "0.1.7"
+dependencies = [
+ "anyhow",
+ "cletter",
+ "regex",
+ "serde_json",
+ "toml",
+]
+
+[[package]]
 name = "cdate"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -65,17 +76,6 @@ checksum = "1df2b74be57665828aeef4812d2446541150c61a9c3c2fee3b279e817c44c1ff"
 dependencies = [
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "cvst"
-version = "0.1.6"
-dependencies = [
- "anyhow",
- "cletter",
- "regex",
- "serde_json",
- "toml",
 ]
 
 [[package]]

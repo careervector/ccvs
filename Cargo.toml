@@ -1,12 +1,12 @@
 [package]
-name = "cvst"
-version = "0.1.6"
+name = "ccvs"
+version = "0.1.7"
 edition = "2024"
 rust-version = "1.94"
 description = "CareerVector style library: style catalogue, contracts, Typst templates and style assets"
 license = "FSL-1.1-ALv2"
 readme = "README.md"
-repository = "https://git.corbet.ch/corbet-fsl/cvst"
+repository = "https://git.corbet.ch/careervector/ccvs"
 keywords = ["cv", "typst", "styles", "templates"]
 categories = ["template-engine"]
 build = "build.rs"
