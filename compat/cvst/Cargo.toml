@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Julian Y. Richard Corbet
+# SPDX-License-Identifier: FSL-1.1-ALv2
+#
+# The former name of this library. It only re-exports `ccvs`, so that a project still naming `cvst` is led to the
+# new name. It is published by hand and is not part of the release flow of `ccvs`.
+[package]
+name = "cvst"
+version = "0.1.7"
+edition = "2024"
+rust-version = "1.94"
+description = "Renamed to ccvs. This crate only re-exports ccvs; use ccvs instead."
+license = "FSL-1.1-ALv2"
+readme = "README.md"
+repository = "https://git.corbet.ch/careervector/ccvs"
+keywords = ["cv", "typst", "styles", "templates"]
+categories = ["template-engine"]
+
+[badges]
+maintenance = { status = "deprecated" }
+
+[dependencies]
+ccvs = "0.1.7"
+
+[workspace]
