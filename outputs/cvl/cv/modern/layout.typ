@@ -5,7 +5,7 @@
 // "organisations | period" line, stations below); each station and each
 // project or engagement entry carries one to `max_bullets` bullets. Content
 // flows across the pages; the selected page count is an exact contract. An
-// empty scaffold prints the header and a continuation header on each further page.
+// empty scaffold prints the header and the compact header on each further page.
 #import "@local/ccvl:1.0.0": (
   apply-document-settings, asset, load-application, load-profile, measured-content-line, measured-paragraph,
   paper-settings, resolve-paper, wrap-exact,
@@ -112,6 +112,24 @@
     page-break-before in ("", "experience", "education", "projects", "engagement"),
     message: "page_break_before names experience, education, projects, engagement or nothing",
   )
+  // Every further page opens with the compact header, so it starts where the
+  // record says: one `new_page` group or `page_break_before` per further page.
+  let explicit-breaks = (
+    groups.filter(group => group.at("new_page", default: false)).len() + if page-break-before != "" { 1 } else { 0 }
+  )
+  let has-content = (
+    cv.at("headline", default: "").trim() != ""
+      or cv.at("summary", default: "").trim() != ""
+      or (cv.at("skills", default: ()) + groups + education + projects + engagement).len() > 0
+  )
+  assert(
+    not has-content or explicit-breaks == pages - 1,
+    message: "Modern starts each further page explicitly: set new_page on one group or page_break_before ("
+      + str(pages - 1)
+      + " needed, "
+      + str(explicit-breaks)
+      + " set)",
+  )
   set document(title: strings.document_title + " | " + profile.name, author: (profile.name,))
   show: apply-document-settings.with(settings)
   set text(hyphenate: false)
@@ -146,14 +164,82 @@
   // margin. Weak spacing is dropped at the top of a page.
   let stretch(weight) = if design.fill_pages and weight > 0 { v(weight * 1fr, weak: true) }
   // Every section heading sits between two rules: rule, heading, rule.
+  let primary-contacts = (
+    link("mailto:" + profile.email)[#profile.email],
+    if profile.phone-label != none and profile.phone-href != none { link(profile.phone-href)[#profile.phone-label] },
+    if cv.at("location", default: "") == "" { profile.location } else { cv.location },
+    link(profile.linkedin)[LinkedIn],
+    link(profile.website)[Web],
+  ).filter(item => item != none)
+  let secondary-contacts = (
+    if cv.at("languages", default: "") == "" { profile.languages } else { cv.languages },
+    localized.nationality-and-permit,
+    localized.availability,
+  ).filter(item => item != none)
+  let contact-row(items, fill: black) = text(
+    size: design.contact_size_pt * 1pt,
+    fill: fill,
+    box(items.join(
+      h(design.contact_separator_gap_pt * 1pt)
+        + text(fill: rgb(design.secondary_color), "|")
+        + h(design.contact_separator_gap_pt * 1pt),
+    )),
+  )
+  // Compact header at the top of every further page: name and headline on one
+  // line, the primary contact row below. A marker before the break proves the
+  // previous page did not overflow, so the header really opens the page.
+  let continuation-header() = block(width: 100%, breakable: false)[
+    #set align(if design.header_align == "left" { left } else { center })
+    #text(
+      size: design.continuation_name_size_pt * 1pt,
+      weight: "bold",
+      fill: rgb(design.name_color),
+      top-edge: "bounds",
+      profile.name,
+    )
+    #if headline != "" {
+      h(design.continuation_headline_gap_pt * 1pt)
+      text(size: design.headline_size_pt * 1pt, weight: "medium", fill: rgb(design.secondary_color), headline)
+    }
+    #v(design.contact_gap_pt * 1pt)
+    #contact-row(primary-contacts)
+    #v(design.continuation_after_pt * 1pt)
+  ]
+  let next-page() = {
+    context {
+      let current = here().page()
+      assert(
+        current < pages,
+        message: "Modern overflows before page " + str(current + 1) + " starts: shorten that page; keep the type sizes",
+      )
+    }
+    // Part of the page's remaining height may stay free at its foot, so the
+    // stations need not spread apart to fill it.
+    // Not weak: weak spacing would be dropped before the break.
+    if design.fill_pages and design.page_end_stretch > 0 { v(design.page_end_stretch * 1fr) }
+    pagebreak()
+    continuation-header()
+  }
   // The first section follows the header at the fixed summary_after_pt, so
   // the summary has the same room above and below; later sections take the
   // section gap plus their share of the page's remaining height.
   let section(title, id, first: false) = {
-    if id == page-break-before { pagebreak() }
-    if not first { stretch(design.section_stretch) }
+    let opens-page = id == page-break-before
+    if opens-page { next-page() }
+    // The section after the competencies takes their own (smaller) share, so
+    // the centred competencies keep compact, equal room above and below.
+    if not first and not opens-page {
+      stretch(if id == "experience" and skills.len() > 0 { design.skills_stretch } else { design.section_stretch })
+    }
     block(width: 100%, breakable: false, sticky: true)[
-      #v(if first { design.summary_after_pt } else { design.section_before_pt } * 1pt)
+      #v(
+        if first {
+          if design.header_align == "center-right" { design.side_summary_before_pt - 1 } else if (
+            design.header_align == "center"
+          ) { design.centered_summary_gap_pt - 1 } else { design.summary_after_pt }
+        } else if opens-page { 0 } else { design.section_before_pt }
+          * 1pt,
+      )
       #move(dy: design.heading_shift_pt * 1pt)[
         #rule()
         #v(design.rule_gap_pt * 1pt)
@@ -252,27 +338,6 @@
       ]
     }
   }
-  let primary-contacts = (
-    link("mailto:" + profile.email)[#profile.email],
-    if profile.phone-label != none and profile.phone-href != none { link(profile.phone-href)[#profile.phone-label] },
-    if cv.at("location", default: "") == "" { profile.location } else { cv.location },
-    link(profile.linkedin)[LinkedIn],
-    link(profile.website)[Web],
-  ).filter(item => item != none)
-  let secondary-contacts = (
-    if cv.at("languages", default: "") == "" { profile.languages } else { cv.languages },
-    localized.nationality-and-permit,
-    localized.availability,
-  ).filter(item => item != none)
-  let contact-row(items, fill: black) = text(
-    size: design.contact_size_pt * 1pt,
-    fill: fill,
-    box(items.join(
-      h(design.contact_separator_gap_pt * 1pt)
-        + text(fill: rgb(design.secondary_color), "|")
-        + h(design.contact_separator_gap_pt * 1pt),
-    )),
-  )
   // Two-column header without a profile heading: name, headline, contact rows
   // and the summary on the left; the portrait on the right keeps the classic
   // application-photo ratio and spans exactly from the top of the name to the
@@ -325,11 +390,63 @@
           target_fill: 97,
           max_fill: 100,
         )),
-      justify: true,
+      justify: design.summary_justify,
     )
   }
+  assert(
+    design.header_align in ("left", "center", "center-right"),
+    message: "header_align is left, center or center-right",
+  )
   layout(size => {
-    if portrait-path == "" {
+    if design.header_align == "center-right" {
+      // Two columns: centred name, headline and contact rows above the
+      // flush-left summary on the left; the portrait (e.g. an oval cut-out) at the top
+      // right with its own height (side_portrait_height_mm).
+      let portrait-height = design.side_portrait_height_mm * 1mm
+      let portrait-width = if portrait-path == "" { 0pt } else {
+        measure(image(asset(portrait-path), height: portrait-height)).width
+      }
+      let column = size.width - portrait-width - (if portrait-path == "" { 0pt } else { gap })
+      grid(
+        columns: (column, portrait-width),
+        column-gutter: if portrait-path == "" { 0pt } else { gap },
+        align: (center + top, right + top),
+        block(width: column, breakable: false)[
+          #text-column(column, none)
+          #if summary-text != "" {
+            v(design.side_summary_before_pt * 1pt)
+            // The summary runs flush left across the whole column.
+            align(left, block(width: column)[
+              #set align(left)
+              #set par(leading: design.summary_leading_em * 1em)
+              #summary-paragraph(column)
+            ])
+          }
+        ],
+        if portrait-path != "" { image(asset(portrait-path), height: portrait-height, alt: profile.name) },
+      )
+    } else if design.header_align == "center" {
+      // Centred header: a small portrait (e.g. an oval cut-out with a
+      // transparent edge) above name, headline and contact rows, then the
+      // justified summary in a centred column of the classic text width.
+      let summary-width = size.width * design.centered_summary_width_percent / 100
+      block(width: 100%, breakable: false)[
+        #set align(center)
+        #if portrait-path != "" {
+          image(asset(portrait-path), height: design.centered_portrait_height_mm * 1mm, alt: profile.name)
+          v(design.centered_portrait_gap_pt * 1pt, weak: true)
+        }
+        #text-column(size.width, none)
+        #if summary-text != "" {
+          v(design.centered_summary_gap_pt * 1pt)
+          block(width: summary-width)[
+            #set align(left)
+            #set par(leading: design.summary_leading_em * 1em)
+            #summary-paragraph(summary-width)
+          ]
+        }
+      ]
+    } else if portrait-path == "" {
       text-column(size.width, summary-paragraph(size.width))
     } else {
       // The height depends only on the fixed line count, so measure it with
@@ -357,7 +474,7 @@
     // first line as below the last one, before the next section.
     if design.center_skills and groups.len() > 0 {
       v(design.skills_center_pt * 1pt)
-      stretch(design.section_stretch)
+      stretch(design.skills_stretch)
     }
   }
   for (index, skill) in skills.enumerate() {
@@ -373,10 +490,10 @@
     // `new_page = true` starts a group on the next page, so it is not split
     // between its first station and the rest.
     if group.at("new_page", default: false) {
-      pagebreak()
+      next-page()
     } else if index > 0 {
       v(design.entry_gap_pt * 1pt)
-      stretch(design.entry_stretch)
+      stretch(design.group_gap_stretch)
     }
     // Group title and "organisations | period" stay with the first station;
     // a group may continue on the next page between its stations.
@@ -407,15 +524,9 @@
     section(strings.engagement, "engagement")
     entries(engagement)
   }
-  let has-content = (
-    headline != "" or summary-text != "" or (skills + groups + education + projects + engagement).len() > 0
-  )
   if not has-content {
-    // Empty scaffold: a continuation header gives each further page its content.
-    for _ in range(1, pages) {
-      pagebreak()
-      text(weight: "bold", profile.name)
-    }
+    // Empty scaffold: the compact header gives each further page its content.
+    for _ in range(1, pages) { next-page() }
   }
   context assert(
     counter(page).final().first() == pages,

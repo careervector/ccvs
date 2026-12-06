@@ -1,0 +1,10 @@
+# Modern oval-rechts substyle: the blue of the user's Word CV (2026-11-05) with a
+# centred name block, a justified summary starting at the left margin and a
+# larger oval portrait at the right edge (user, 2026-12-06). Everything below
+# the header follows the shared modern defaults.
+[modern]
+name_color = "#3768B0"
+section_color = "#3768B0"
+rule_color = "#3768B0"
+group_title_color = "#3768B0"
+header_align = "center-right"

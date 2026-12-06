@@ -69,6 +69,29 @@
     )
   }
   assert(grouped-ids == experience-ids, message: "Every experience station must appear once under its group, in order")
+  // A station is a headed entry plus the headingless entries after it. A
+  // group's leading headingless entries are group bullets, not a station.
+  // With uniform_station_bullets every station carries the same number of
+  // bullets.
+  if design.uniform_station_bullets {
+    let counts = ()
+    for group in groups {
+      let group-lead = true
+      for id in group.entry_ids {
+        let entry = experience.find(entry => entry.id == id)
+        if entry.at("heading", default: "") != "" {
+          counts.push(1)
+        } else if id != group.entry_ids.first() and counts.len() > 0 and not group-lead {
+          counts.at(-1) += 1
+        }
+        if entry.at("heading", default: "") != "" { group-lead = false }
+      }
+    }
+    assert(
+      counts.len() < 2 or counts.all(count => count == counts.first()),
+      message: "Every experience station needs the same number of bullets; found " + counts.map(str).join(", "),
+    )
+  }
   set document(title: strings.document_title + " | " + profile.name, author: (profile.name,))
   show: apply-document-settings.with(settings)
   set text(hyphenate: false)
@@ -98,9 +121,14 @@
     above: 0pt,
     below: 0pt,
   )
-  // Every section heading sits between two rules: rule, heading, rule.
-  let section(title, id) = block(width: 100%, breakable: false, sticky: true)[
-    #v(design.section_before_pt * 1pt)
+  // Spacing that shares out the page's remaining height (weights, fr), so the
+  // page ends at the bottom margin.
+  let stretch(weight) = if design.fill_pages and weight > 0 { v(weight * 1fr, weak: true) }
+  // Every section heading sits between two rules: rule, heading, rule. The
+  // first section follows the header at the fixed summary_after_pt, so the
+  // summary has the same room above and below.
+  let section-block(title, id, first) = block(width: 100%, breakable: false, sticky: true)[
+    #v(if first { design.summary_after_pt } else { design.section_before_pt } * 1pt)
     #move(dy: design.heading_shift_pt * 1pt)[
       #rule()
       #v(design.rule_gap_pt * 1pt)
@@ -115,6 +143,10 @@
     ]
     #v(design.section_after_pt * 1pt)
   ]
+  let section(title, id, first: false) = {
+    if not first { stretch(design.section_stretch) }
+    section-block(title, id, first)
+  }
   let bullet-mark = box(width: 10.5pt, height: 7.35pt, align(horizon, align(center, polygon(
     fill: black,
     (0pt, 0pt),
@@ -162,7 +194,10 @@
   }
   let entries(values, with-bullet: true, gap: design.entry_gap_pt) = {
     for (index, entry) in values.enumerate() {
-      if index > 0 { v(gap * 1pt) }
+      if index > 0 {
+        v(gap * 1pt)
+        stretch(design.entry_stretch)
+      }
       block(width: 100%, breakable: false)[
         #let heading = text(
           size: design.heading_size_pt * 1pt,
@@ -215,7 +250,7 @@
   // baseline of the last summary line.
   let gap = design.portrait_gap_mm * 1mm
   let count = design.summary_lines
-  let text-column(width, summary) = block(width: width, breakable: false)[
+  let text-column(width, summary, before: design.summary_before_pt) = block(width: width, breakable: false)[
     #text(
       size: design.name_size_pt * 1pt,
       weight: "bold",
@@ -240,7 +275,10 @@
       fill: rgb(design.secondary_color),
     )
     #if summary != none {
-      v(design.summary_before_pt * 1pt)
+      v(before * 1pt)
+      // The summary sets its own, slightly wider leading; the placeholder
+      // measurement for the portrait height runs through here too.
+      set par(leading: design.summary_leading_em * 1em)
       summary
     }
   ]
@@ -258,7 +296,7 @@
           target_fill: 97,
           max_fill: 100,
         )),
-      justify: false,
+      justify: true,
     )
   }
   layout(size => {
@@ -269,7 +307,11 @@
       // placeholder lines first, then derive the portrait width from its ratio.
       let placeholder = if summary-text == "" { none } else { range(count).map(_ => "Hg").join(linebreak()) }
       let height = measure(text-column(size.width, placeholder)).height
-      let portrait-width = height * design.portrait_ratio
+      // The width follows the header at the basis gap, so a wider gap above
+      // the summary makes the portrait taller, not wider, and the text column
+      // keeps its width.
+      let basis = measure(text-column(size.width, placeholder, before: design.portrait_basis_gap_pt)).height
+      let portrait-width = basis * design.portrait_ratio
       let column = size.width - portrait-width - gap
       grid(
         columns: (column, portrait-width),
@@ -280,7 +322,15 @@
       )
     }
   })
-  if skills.len() > 0 { section(strings.skills, "skills") }
+  if skills.len() > 0 {
+    section(strings.skills, "skills", first: true)
+    // Centred competencies: the same fixed gap and stretch share above the
+    // first line as below the last one, before the next section.
+    if design.center_skills and groups.len() > 0 {
+      v(design.skills_center_pt * 1pt)
+      stretch(design.section_stretch)
+    }
+  }
   for (index, skill) in skills.enumerate() {
     if index > 0 { v(design.skill_gap_pt * 1pt) }
     let parts = skill.split(":")
@@ -289,9 +339,12 @@
     } else { skill }
     row("skill." + str(index + 1), "one-pager-skill", body)
   }
-  if groups.len() > 0 { section(strings.experience, "experience") }
+  if groups.len() > 0 { section(strings.experience, "experience", first: skills.len() == 0) }
   for (index, group) in groups.enumerate() {
-    if index > 0 { v(design.entry_gap_pt * 1pt) }
+    if index > 0 {
+      v(design.entry_gap_pt * 1pt)
+      stretch(design.entry_stretch)
+    }
     // Group: title, then "organisations | period", then its stations.
     block(width: 100%, breakable: false)[
       #row("experience.group." + str(index) + ".title", "one-pager-period", text(
