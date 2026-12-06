@@ -89,8 +89,8 @@ contact_separator_gap_pt = 6.0
 # Classic 3:4 application-photo ratio (4.5 × 6 cm; width / height).
 portrait_ratio = 0.75
 portrait_gap_mm = 5.0
-summary_before_pt = 12.0
-summary_lines = 6
+summary_before_pt = 18.0
+summary_lines = 5
 section_size_pt = 12
 section_color = "#CC0000"
 heading_size_pt = 11
@@ -117,3 +117,15 @@ station_label_weight = 700
 station_bullet_gap_pt = 6.05
 bullet_list_gap_pt = 6.05
 group_title_color = "#CC0000"
+# Taken over from Modern (2026-12-06): the summary gaps and leading, a portrait
+# that grows in height only, centred competencies, a page filled to the bottom
+# and the same number of bullets at every station.
+portrait_basis_gap_pt = 12.0
+summary_after_pt = 17.0
+summary_leading_em = 0.95
+center_skills = true
+skills_center_pt = 5.2
+fill_pages = true
+section_stretch = 1
+entry_stretch = 1
+uniform_station_bullets = true

@@ -22,7 +22,7 @@ maximum = 1
 [[metric_rules]]
 kind = "cv-summary"
 minimum = 0
-maximum = 6
+maximum = 5
 
 [[metric_rules]]
 kind = "modern-section"

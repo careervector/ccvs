@@ -93,6 +93,24 @@ summary_before_pt = 24.0
 # The portrait width follows the header height at this summary gap; a wider
 # summary_before_pt makes the portrait taller, not wider.
 portrait_basis_gap_pt = 12.0
+# Header layout: "left" (text column with the portrait on the right),
+# "center-right" (centred text column, portrait at the top right, see
+# side_portrait_height_mm) or
+# "center" (small portrait above centred name, headline and contacts; the
+# summary in a centred column of centered_summary_width_percent).
+header_align = "left"
+centered_portrait_height_mm = 20
+centered_portrait_gap_pt = 4.0
+centered_summary_width_percent = 78
+# Room above and below the summary in the centred header (smaller than the
+# left header's, so the header stays compact).
+centered_summary_gap_pt = 12.0
+# Portrait height in the "center-right" header.
+side_portrait_height_mm = 42
+# Room between the contact rows and the summary, and between the summary and
+# the first section rule, in the "center-right" header (visible gaps of 20 pt,
+# twice the centred header's).
+side_summary_before_pt = 22.0
 # Gap from the header to the first section (no stretch there), chosen so the
 # summary has the same room above and below.
 summary_after_pt = 23.0
@@ -101,9 +119,14 @@ summary_after_pt = 23.0
 # line matches the room below the last.
 center_skills = true
 skills_center_pt = 5.2
-summary_lines = 6
+# Stretch share above and below the competencies (0: only the fixed gaps,
+# half the room the page surplus gave them before, 2026-12-06).
+skills_stretch = 0
+summary_lines = 5
 # Leading of the justified summary beside the portrait (body text: leading_em).
 summary_leading_em = 0.95
+# Justified summary (true) or flush left (false).
+summary_justify = true
 section_size_pt = 12
 section_color = "#CC0000"
 heading_size_pt = 11
@@ -119,7 +142,7 @@ rule_color = "#CC0000"
 entry_gap_pt = 16.0
 education_gap_pt = 13.0
 group_after_pt = 16.0
-subentry_gap_pt = 14.0
+subentry_gap_pt = 22.0
 subentry_inset_mm = 2.0
 role_gap_pt = 6.05
 bullet_gap_pt = 8.8
@@ -142,6 +165,17 @@ fill_pages = true
 section_stretch = 1
 entry_stretch = 1
 group_stretch = 0.15
-station_stretch = 0.5
+station_stretch = 0
 # All experience stations of a record carry the same number of bullets.
 uniform_station_bullets = true
+# Compact header at the top of every further page: name (size below) and
+# headline on one line, the primary contact row under it.
+continuation_name_size_pt = 14
+continuation_headline_gap_pt = 8.0
+continuation_after_pt = 26.0
+# Stretch share left free at the foot of a page before the next one starts
+# (2026-12-06: keeps the stations at their fixed gap on page 1).
+page_end_stretch = 1
+# Stretch share between experience groups (smaller than entries elsewhere,
+# so a following group stays close, 2026-12-06).
+group_gap_stretch = 0.4

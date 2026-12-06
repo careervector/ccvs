@@ -41,3 +41,25 @@ Every field is optional; content a leaf leaves empty is not rendered. The page
 never shrinks type: content must fill exactly two pages, otherwise the build
 fails with "Modern must fill exactly 2 pages". The summary uses exactly
 `summary_lines` lines, as in the Onepager.
+
+Every further page opens with a compact header: name and headline on one line,
+the primary contact row below (`continuation_*` settings). A record therefore
+starts each further page explicitly, with `new_page` on one group or
+`page_break_before`; a page that overflows before that point fails the build.
+The summary has at most five lines. Stations keep their fixed gap
+(`subentry_gap_pt`, `station_stretch = 0`), groups take a smaller share
+(`group_gap_stretch`), the competencies their fixed room (`skills_stretch = 0`);
+part of a page's remaining height may stay free at its foot (`page_end_stretch`).
+
+Substyle `zentriert` (blue) sets `header_align = "center"`: a small portrait
+(`centered_portrait_height_mm`, e.g. an oval cut-out with a transparent edge)
+above centred name, headline and contact rows, then the justified summary in a
+centred column (`centered_summary_width_percent`) with the same room above and
+below (`centered_summary_gap_pt`). The compact header on further pages is
+centred as well.
+
+Substyle `oval-rechts` (blue) sets `header_align = "center-right"`: centred
+name, headline and contact rows above the justified summary, which starts at
+the left margin and fills the left column; the portrait sits at the top right
+(`side_portrait_height_mm`, an oval cut-out of 42 mm). `summary_justify = false`
+would set the summary flush left instead.

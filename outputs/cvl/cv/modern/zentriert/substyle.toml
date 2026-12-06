@@ -1,0 +1,10 @@
+# Modern zentriert substyle: the blue of the user's Word CV (2026-11-05) with a
+# centred header and a small oval portrait above the name (user, 2026-12-06).
+# Geometry below the header, type sizes and line contracts stay those of the
+# shared modern defaults.
+[modern]
+name_color = "#3768B0"
+section_color = "#3768B0"
+rule_color = "#3768B0"
+group_title_color = "#3768B0"
+header_align = "center"
