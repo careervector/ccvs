@@ -1,4 +1,4 @@
-# Modern style defaults. Scaffold only: adapter baseline copied from Cluster; the design is not yet defined.
+# Modern defaults: the Onepager typography, A4 margins and design, set across two pages.
 id = "modern"
 api = 1
 
@@ -51,7 +51,7 @@ cost_widow_percent = 100
 cost_orphan_percent = 100
 
 [paragraph]
-leading_em = 0.7
+leading_em = 0.75
 spacing_pt = 0
 justify = false
 linebreaks = "auto"
@@ -68,3 +68,80 @@ align = "left"
 above_pt = 0
 below_pt = 0
 breakable = true
+
+[accents]
+link = "#1e3a5f"
+highlight_background = "#f8fafc"
+
+[header]
+after_pt = 8.0
+
+# Two-page design: header, photo frame, sections and spacing as in the Onepager.
+[modern]
+name_size_pt = 15.75
+name_color = "#CC0000"
+headline_size_pt = 10.5
+headline_gap_pt = 6.0
+project_link_size_pt = 9.03
+contact_size_pt = 9.03
+contact_gap_pt = 6.0
+contact_separator_gap_pt = 6.0
+# Classic 3:4 application-photo ratio (4.5 × 6 cm; width / height).
+portrait_ratio = 0.75
+portrait_gap_mm = 5.0
+summary_before_pt = 24.0
+# The portrait width follows the header height at this summary gap; a wider
+# summary_before_pt makes the portrait taller, not wider.
+portrait_basis_gap_pt = 12.0
+# Gap from the header to the first section (no stretch there), chosen so the
+# summary has the same room above and below.
+summary_after_pt = 23.0
+# Centre the competencies: extra fixed gap after their section head plus the
+# same stretch share as before the next section, so the room above the first
+# line matches the room below the last.
+center_skills = true
+skills_center_pt = 5.2
+summary_lines = 6
+# Leading of the justified summary beside the portrait (body text: leading_em).
+summary_leading_em = 0.95
+section_size_pt = 12
+section_color = "#CC0000"
+heading_size_pt = 11
+heading_weight = 500
+role_size_pt = 10
+secondary_color = "#555555"
+section_before_pt = 16.0
+section_after_pt = 11.0
+heading_shift_pt = 0.6
+rule_gap_pt = 4.41
+rule_width_pt = 0.35
+rule_color = "#CC0000"
+entry_gap_pt = 16.0
+education_gap_pt = 13.0
+group_after_pt = 16.0
+subentry_gap_pt = 14.0
+subentry_inset_mm = 2.0
+role_gap_pt = 6.05
+bullet_gap_pt = 8.8
+skill_gap_pt = 12.0
+bullet_indent_pt = 10.5
+station_size_pt = 10.5
+station_label_weight = 700
+station_bullet_gap_pt = 8.0
+bullet_list_gap_pt = 10.0
+group_title_color = "#CC0000"
+# Bullets per experience, project or engagement entry: at least one, at most this many.
+max_bullets = 4
+# Two pages leave more room than one: the gaps above are wider than the
+# Onepager's, and the remaining height of each page is shared out between
+# sections (weight section_stretch), groups and entries (weight entry_stretch),
+# a group title and its first station (weight group_stretch) and stations
+# within a group (weight station_stretch), so a title stands further from its
+# first station than the stations stand from each other.
+fill_pages = true
+section_stretch = 1
+entry_stretch = 1
+group_stretch = 0.15
+station_stretch = 0.5
+# All experience stations of a record carry the same number of bullets.
+uniform_station_bullets = true

@@ -6,7 +6,7 @@ source = "../../../content/en/ch/wording.toml"
 
 [options]
 language = "en-ch"
-pages = 1
+pages = 2
 cv_style = "modern"
 cv_substyle = "standard"
 generate_cl = false

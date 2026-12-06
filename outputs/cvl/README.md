@@ -37,11 +37,11 @@ outputs/cvl/
 │   ├── modern/
 │   │   ├── style.toml, contract.toml, scaffold.toml, layout.typ
 │   │   ├── content/{de,en}/ch/wording.toml
-│   │   └── {standard,timeline}/{de,en}/ch/<leaf>
+│   │   └── {standard,timeline,blau}/{de,en}/ch/<leaf>
 │   └── onepager/
 │       ├── style.toml, contract.toml, scaffold.toml, layout.typ
 │       ├── content/{de,en}/ch/wording.toml
-│       └── standard/{de,en}/ch/<leaf>
+│       └── {standard,blau}/{de,en}/ch/<leaf>
 └── cl/
     ├── harvard/
     │   ├── style.toml, contract.toml, scaffold.toml, src/
@@ -87,15 +87,18 @@ for the exact source and override rules.
 | --- | --- | --- | --- | --- | --- | --- |
 | Harvard | d-plus, standard, compact, aligned, timeline | frame, left-rule | Archivo | de-ch / en-ch, portrait A4 | 2, 3, 4 | 1 |
 | Cluster | d-plus, standard, middle-three, middle-three-spaced, timeline | — | Archivo | de-ch / en-ch, portrait A4 | 2, 3, 4 | — |
-| Modern | standard, timeline | — | Archivo | de-ch / en-ch, portrait A4 | 1 | — |
-| Onepager | standard | — | Archivo | de-ch / en-ch, portrait A4 | 1 | — |
+| Modern | standard, timeline, blau | — | Archivo | de-ch / en-ch, portrait A4 | 2 | — |
+| Onepager | standard, blau | — | Archivo | de-ch / en-ch, portrait A4 | 1 | — |
 
 Substyles are listed in order; the first is each style's default.
-This produces **70 registered PDFs / 190 pages**. The
+This produces **74 registered PDFs / 200 pages**. The
 [cluster CV](cv/cluster/README.md) pairs a grouped first page with the
-unchanged Harvard D+ pages 2–4. [Modern](cv/modern/README.md)
-and [Onepager](cv/onepager/README.md) are scaffolds whose design is not yet
-defined. Harvard and Cluster `timeline` are copies of D+ until designed. The defaults are Harvard D+ for
+unchanged Harvard D+ pages 2–4. [Onepager](cv/onepager/README.md) sets a
+selection on one page; [Modern](cv/modern/README.md) sets the same design
+across two pages with up to four bullets per entry and an engagement section.
+Both ship a red `standard` and a blue `blau` substyle; their public showcase
+leaves are empty and print the profile header. Harvard, Cluster and Modern
+`timeline` are copies of their default substyle until designed. The defaults are Harvard D+ for
 CV and Harvard frame for CL. All styles declare their page presets;
 Harvard's station and five-line-summary contracts apply only to Harvard.
 

@@ -1,13 +1,14 @@
-# Modern CV family: an independent design, currently an empty scaffold.
+# Modern CV family: the Onepager design set across two A4 pages, in red
+# (standard) and blue (blau); timeline is a copy of standard until designed.
 id = "modern"
 api = 1
 settings_adapter = "document-v1"
 documents = ["cv"]
 supports_locales = ["de-ch", "en-ch"]
-pages = [1]
-default_pages = 1
-substyles = ["standard", "timeline", "slot-3", "slot-4", "slot-5"]
-empty_substyles = ["slot-3", "slot-4", "slot-5"]
+pages = [2]
+default_pages = 2
+substyles = ["standard", "timeline", "blau", "slot-4", "slot-5"]
+empty_substyles = ["slot-4", "slot-5"]
 defaults = "../../shared/modern/defaults.toml"
 
 [paper.defaults]
