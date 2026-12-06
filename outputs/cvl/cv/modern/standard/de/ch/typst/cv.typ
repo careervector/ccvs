@@ -7,5 +7,5 @@
   defaults-path: sys.inputs.at("shared-defaults", default: "/outputs/cvl/shared/modern/defaults.toml"),
   layout-path: sys.inputs.at("layout", default: "/outputs/cvl/cv/modern/standard/de/ch/layout.toml"),
   paper-input: sys.inputs.at("paper", default: ""),
-  pages: int(sys.inputs.at("pages", default: "1")),
+  pages: int(sys.inputs.at("pages", default: "2")),
 )

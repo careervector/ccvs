@@ -1,8 +1,61 @@
-content_fields = []
+# Line counts are upper bounds: a leaf may leave any section empty.
+content_fields = ["headline", "location", "languages", "summary", "allow_thin", "experience", "experience_groups", "education", "projects", "engagement", "skills", "portrait_path", "page_break_before"]
+# A leaf may name a personal application photo (`portrait_path`, an asset name
+# such as "images/avatars/portrait.png" below inputs/assets/), an external
+# document input. The portable renderer accepts records and profiles but has no
+# candidate-binary asset input, so this style ships no portable bundle.
+# Workspace builds and resolved customization copies remain fully checked.
+portable_bundle = false
 
 [pdf]
 version = "1.7"
 tagged = true
 font_pattern = "^[A-Z]{6}\\+Archivo-(Bold|Italic|Medium|Regular)$"
-required_profile_fields = ["email", "phone_label"]
+required_profile_fields = ["name", "email", "phone_label"]
 minimum_text_chars = 20
+
+[[metric_rules]]
+kind = "modern-headline"
+minimum = 0
+maximum = 1
+
+[[metric_rules]]
+kind = "cv-summary"
+minimum = 0
+maximum = 6
+
+[[metric_rules]]
+kind = "modern-section"
+minimum = 0
+maximum = 5
+
+[[metric_rules]]
+kind = "modern-heading"
+minimum = 0
+maximum = 20
+
+[[metric_rules]]
+kind = "modern-role"
+minimum = 0
+maximum = 12
+
+# At most four bullets per entry; the layout enforces the per-entry bound.
+[[metric_rules]]
+kind = "modern-bullet"
+minimum = 0
+maximum = 48
+
+[[metric_rules]]
+kind = "modern-skill"
+minimum = 0
+maximum = 8
+
+[[metric_rules]]
+kind = "modern-period"
+minimum = 0
+maximum = 4
+
+[[metric_rules]]
+kind = "modern-group"
+minimum = 0
+maximum = 4
