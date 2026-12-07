@@ -1,7 +1,9 @@
 # Modern CV family: the Onepager design set across two A4 pages, in red
 # (standard) and blue (blau); zentriert is blue with a centred header and an
 # oval portrait above the name, oval-rechts blue with a centred header and the
-# oval portrait on the right; timeline is a copy of standard until designed.
+# oval portrait on the right; oval-kompetenzen is oval-rechts with the core
+# competencies as one dotted line below the summary (replaces the former
+# timeline copy, user 2026-12-07).
 id = "modern"
 api = 1
 settings_adapter = "document-v1"
@@ -9,7 +11,7 @@ documents = ["cv"]
 supports_locales = ["de-ch", "en-ch"]
 pages = [2]
 default_pages = 2
-substyles = ["standard", "timeline", "blau", "zentriert", "oval-rechts"]
+substyles = ["standard", "oval-kompetenzen", "blau", "zentriert", "oval-rechts"]
 empty_substyles = []
 defaults = "../../shared/modern/defaults.toml"
 

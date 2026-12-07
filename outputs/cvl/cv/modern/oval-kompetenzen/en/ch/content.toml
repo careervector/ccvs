@@ -8,12 +8,12 @@ source = "../../../content/en/ch/wording.toml"
 language = "en-ch"
 pages = 2
 cv_style = "modern"
-cv_substyle = "timeline"
+cv_substyle = "oval-kompetenzen"
 generate_cl = false
 application_date = ""
 
 [job]
-id = "modern-timeline-en-ch"
+id = "modern-oval-kompetenzen-en-ch"
 title = ""
 organization = ""
 location = ""

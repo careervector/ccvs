@@ -29,7 +29,7 @@ first line as below their last.
 
 | Path | State |
 | --- | --- |
-| `style.toml` | `de-ch` / `en-ch`, portrait A4, exactly two pages; substyles `standard` (default, red), `timeline` (copy of standard until designed) and `blau` (blue); `slot-4` and `slot-5` are empty slots |
+| `style.toml` | `de-ch` / `en-ch`, portrait A4, exactly two pages; substyles `standard` (default, red), `oval-kompetenzen` (blue, competencies below the summary; replaced the `timeline` copy on 2026-12-07), `blau`, `zentriert` and `oval-rechts` (blue); no empty slots |
 | `contract.toml` | Content fields, PDF policy and upper bounds per measured line kind (`modern-*`) |
 | `scaffold.toml` | Blank document fields |
 | `content/<language>/ch/wording.toml` | Empty `[cv]` table in the public showcase |
@@ -63,3 +63,32 @@ name, headline and contact rows above the justified summary, which starts at
 the left margin and fills the left column; the portrait sits at the top right
 (`side_portrait_height_mm`, an oval cut-out of 42 mm). `summary_justify = false`
 would set the summary flush left instead.
+
+Substyle `oval-kompetenzen` (blue) is `oval-rechts` with
+`competencies_placement = "summary"`: the core competencies stand directly
+below the summary as one line of plain text (regular weight, body size),
+items separated by a middle dot (`competencies_separator`), for example
+`Projektleitung · Erwachsenenbildung · Digitalisierung`. Requirements
+(user, 2026-12-07):
+
+- At most seven competencies (`max_competencies = 7`); the build fails with
+  "At most 7 competencies below the summary" otherwise.
+- They are chosen per application: the record field `competencies` (a list of
+  short strings) sits in the shared wording as a default, and each
+  opportunity's `application.toml` replaces it under `[cv]` with its own
+  selection and order (arrays replace whole arrays).
+- The line wraps between items only, onto at most `competencies_max_lines`
+  (2) lines; an item never breaks and must not contain the separator.
+- The Kernkompetenzen section (`skills`) is not printed in this substyle; the
+  other substyles ignore `competencies` and keep the section.
+- `competencies_placement = "summary"` needs `header_align` `center` or
+  `center-right`.
+- Page 2 carries up to three projects and three engagement entries
+  (`max_projects = 3`, `max_engagement = 3`), matched to the position: the
+  shared wording holds a pool of verified entries, and each application lists
+  the fitting ones with `project_ids` and `engagement_ids`, in print order.
+  More than three, or an unknown id, fails the build.
+
+`project_ids` and `engagement_ids` work in every modern substyle; without
+them every pool entry prints, and `max_projects` / `max_engagement` default
+to 0 (no limit).

@@ -3,7 +3,10 @@
 // application photo) is followed by optional skills, experience, education,
 // project and engagement sections. Experience keeps the Onepager groups (title,
 // "organisations | period" line, stations below); each station and each
-// project or engagement entry carries one to `max_bullets` bullets. Content
+// project or engagement entry carries one to `max_bullets` bullets. The core
+// competencies appear either as a section (`skills`) or, with
+// `competencies_placement = "summary"`, as one plain line of at most
+// `max_competencies` items directly below the summary (`competencies`). Content
 // flows across the pages; the selected page count is an exact contract. An
 // empty scaffold prints the header and the compact header on each further page.
 #import "@local/ccvl:1.0.0": (
@@ -48,6 +51,37 @@
   let summary-text = cv.at("summary", default: "").trim()
   let portrait-path = cv.at("portrait_path", default: "").trim()
   let skills = cv.at("skills", default: ())
+  // Competencies below the summary: chosen per application, at most
+  // max_competencies (7) short items, joined by a middle dot.
+  assert(
+    design.competencies_placement in ("section", "summary"),
+    message: "competencies_placement is section or summary",
+  )
+  let competencies = cv.at("competencies", default: ()).map(item => item.trim())
+  let summary-competencies = design.competencies_placement == "summary"
+  if summary-competencies {
+    assert(
+      design.header_align in ("center", "center-right"),
+      message: "Competencies below the summary need header_align center or center-right",
+    )
+    assert(
+      competencies.len() <= design.max_competencies,
+      message: "At most "
+        + str(design.max_competencies)
+        + " competencies below the summary; found "
+        + str(competencies.len()),
+    )
+    for item in competencies {
+      assert(item != "", message: "A competency cannot be empty")
+      assert(
+        design.competencies_separator not in item,
+        message: "A competency cannot contain the separator " + design.competencies_separator + ": " + item,
+      )
+    }
+  }
+  // The section shows `skills` only where the competencies are not in the header.
+  let skills = if summary-competencies { () } else { skills }
+  let competencies = if summary-competencies { competencies } else { () }
   let experience = cv.at("experience", default: ())
   let education = cv.at("education", default: ())
   let projects = cv.at("projects", default: ())
@@ -81,6 +115,36 @@
       message: "At most " + str(design.max_bullets) + " bullets per entry: " + entry.id,
     )
   }
+  // Projects and engagement may hold a pool of entries; `project_ids` and
+  // `engagement_ids` pick the ones that fit the application, in their order.
+  // Without a selection every entry prints. `max_projects` and
+  // `max_engagement` (0: no limit) cap what a substyle prints.
+  let select(pool, key, label, maximum) = {
+    let chosen = if key in cv {
+      let picked = ()
+      for id in cv.at(key) {
+        let entry = pool.find(entry => entry.id == id)
+        assert(entry != none, message: key + " names an unknown " + label + ": " + id)
+        assert(id not in picked.map(entry => entry.id), message: key + " names " + id + " twice")
+        picked.push(entry)
+      }
+      picked
+    } else { pool }
+    assert(
+      maximum == 0 or chosen.len() <= maximum,
+      message: "At most "
+        + str(maximum)
+        + " "
+        + label
+        + " entries in this substyle; found "
+        + str(chosen.len())
+        + ": choose the fitting ones with "
+        + key,
+    )
+    chosen
+  }
+  let projects = select(projects, "project_ids", "project", design.max_projects)
+  let engagement = select(engagement, "engagement_ids", "engagement", design.max_engagement)
   let experience-ids = experience.map(entry => entry.id)
   let grouped-ids = ()
   let groups = cv.at("experience_groups", default: ())
@@ -120,7 +184,7 @@
   let has-content = (
     cv.at("headline", default: "").trim() != ""
       or cv.at("summary", default: "").trim() != ""
-      or (cv.at("skills", default: ()) + groups + education + projects + engagement).len() > 0
+      or (skills + competencies + groups + education + projects + engagement).len() > 0
   )
   assert(
     not has-content or explicit-breaks == pages - 1,
@@ -146,6 +210,7 @@
       "modern-role": 35,
       "modern-bullet": 65,
       "modern-skill": 75,
+      "modern-competencies": 5,
       "modern-period": 8,
       "modern-group": 8,
     ).at(kind),
@@ -393,6 +458,47 @@
       justify: design.summary_justify,
     )
   }
+  // The competencies below the summary: plain text, items joined by the
+  // separator, wrapped between items only (never inside one) onto at most
+  // competencies_max_lines lines, each line measured.
+  let competency-block(width) = {
+    if competencies.len() == 0 { return none }
+    let sep = (
+      h(design.competencies_separator_gap_pt * 1pt)
+        + text(fill: rgb(design.secondary_color), design.competencies_separator)
+        + h(design.competencies_separator_gap_pt * 1pt)
+    )
+    let styled(items) = text(
+      size: design.competencies_size_pt * 1pt,
+      fill: rgb(design.competencies_color),
+      items.map(item => box(item)).join(sep),
+    )
+    let lines = ((),)
+    for item in competencies {
+      let candidate = lines.last() + (item,)
+      if lines.last().len() > 0 and measure(styled(candidate)).width > width {
+        lines.push((item,))
+      } else {
+        lines.last() = candidate
+      }
+    }
+    assert(
+      lines.len() <= design.competencies_max_lines,
+      message: "The competencies below the summary need "
+        + str(lines.len())
+        + " lines, at most "
+        + str(design.competencies_max_lines)
+        + ": shorten or drop one",
+    )
+    v(design.competencies_gap_pt * 1pt)
+    block(width: width)[
+      #set align(left)
+      #for (index, items) in lines.enumerate() {
+        if index > 0 { linebreak() }
+        row("competencies." + str(index + 1), "modern-competencies", styled(items))
+      }
+    ]
+  }
   assert(
     design.header_align in ("left", "center", "center-right"),
     message: "header_align is left, center or center-right",
@@ -422,6 +528,7 @@
               #summary-paragraph(column)
             ])
           }
+          #competency-block(column)
         ],
         if portrait-path != "" { image(asset(portrait-path), height: portrait-height, alt: profile.name) },
       )
@@ -445,6 +552,7 @@
             #summary-paragraph(summary-width)
           ]
         }
+        #competency-block(summary-width)
       ]
     } else if portrait-path == "" {
       text-column(size.width, summary-paragraph(size.width))

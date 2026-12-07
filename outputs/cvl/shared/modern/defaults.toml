@@ -123,6 +123,21 @@ skills_center_pt = 5.2
 # half the room the page surplus gave them before, 2026-12-06).
 skills_stretch = 0
 summary_lines = 5
+# Where the core competencies appear: "section" (the Kernkompetenzen section,
+# rows from `skills`) or "summary" (one plain line from `competencies` directly
+# below the summary, items separated by a middle dot; the section is then not
+# printed). "summary" needs header_align "center" or "center-right".
+competencies_placement = "section"
+# At most this many competencies below the summary (user, 2026-12-07).
+max_competencies = 7
+# The competency line wraps between items onto at most this many lines.
+competencies_max_lines = 2
+competencies_size_pt = 10.5
+competencies_color = "#000000"
+competencies_separator = "·"
+competencies_separator_gap_pt = 6.0
+# Room between the last summary line and the competency line.
+competencies_gap_pt = 18.0
 # Leading of the justified summary beside the portrait (body text: leading_em).
 summary_leading_em = 0.95
 # Justified summary (true) or flush left (false).
@@ -153,6 +168,10 @@ station_label_weight = 700
 station_bullet_gap_pt = 8.0
 bullet_list_gap_pt = 10.0
 group_title_color = "#CC0000"
+# Most projects and engagement entries a substyle prints (0: no limit); a
+# record with a larger pool picks with project_ids / engagement_ids.
+max_projects = 0
+max_engagement = 0
 # Bullets per experience, project or engagement entry: at least one, at most this many.
 max_bullets = 4
 # Two pages leave more room than one: the gaps above are wider than the

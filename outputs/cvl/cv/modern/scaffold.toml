@@ -10,4 +10,11 @@ experience_groups = []
 education = []
 projects = []
 engagement = []
+# Optional: the ids of the projects and engagement entries this application
+# prints, in this order (leave out to print all).
+# project_ids = []
+# engagement_ids = []
 skills = []
+# Up to seven short competencies for this application, printed as one dotted
+# line below the summary where the substyle places them there.
+competencies = []
