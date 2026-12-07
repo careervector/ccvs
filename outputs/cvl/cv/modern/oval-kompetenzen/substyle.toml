@@ -1,0 +1,18 @@
+# Modern oval-kompetenzen substyle: the oval-rechts header (blue, centred name
+# block, justified summary from the left margin, oval portrait at the top
+# right) with the core competencies as one plain line directly below the
+# summary, separated by middle dots, at most seven (user, 2026-12-07). The
+# competencies come from the record's `competencies` list, so every
+# application (opportunity) chooses and orders its own. The core competencies
+# section (`skills`) is not printed in this substyle. Page 2 carries three
+# projects and three engagement entries, each application picking those that
+# fit the position from the record's pool (project_ids, engagement_ids).
+[modern]
+name_color = "#3768B0"
+section_color = "#3768B0"
+rule_color = "#3768B0"
+group_title_color = "#3768B0"
+header_align = "center-right"
+competencies_placement = "summary"
+max_projects = 3
+max_engagement = 3

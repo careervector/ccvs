@@ -1,5 +1,5 @@
 # Line counts are upper bounds: a leaf may leave any section empty.
-content_fields = ["headline", "location", "languages", "summary", "allow_thin", "experience", "experience_groups", "education", "projects", "engagement", "skills", "portrait_path", "page_break_before"]
+content_fields = ["headline", "location", "languages", "summary", "allow_thin", "experience", "experience_groups", "education", "projects", "project_ids", "engagement", "engagement_ids", "skills", "competencies", "portrait_path", "page_break_before"]
 # A leaf may name a personal application photo (`portrait_path`, an asset name
 # such as "images/avatars/portrait.png" below inputs/assets/), an external
 # document input. The portable renderer accepts records and profiles but has no
@@ -49,6 +49,13 @@ maximum = 48
 kind = "modern-skill"
 minimum = 0
 maximum = 8
+
+# Core competencies below the summary (substyle oval-kompetenzen): at most
+# seven, on one line or, if they do not fit, two.
+[[metric_rules]]
+kind = "modern-competencies"
+minimum = 0
+maximum = 2
 
 [[metric_rules]]
 kind = "modern-period"
