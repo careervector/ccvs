@@ -1,5 +1,8 @@
 # Modern CV style
 
+A short German summary of the substyles, spacing and hard rules for the
+owner is in [ZUSAMMENFASSUNG.md](ZUSAMMENFASSUNG.md).
+
 The [Onepager](../onepager/README.md) design set across **two A4 pages** in
 Archivo with D+ typography. The header is the Onepager header: name,
 headline, two contact rows and the summary on the left; an optional
