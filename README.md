@@ -55,3 +55,12 @@ engine package files are embedded.
 ## Licence
 
 FSL-1.1-ALv2, see `LICENSE.md`.
+
+## Showcase site
+
+`node .agent/site/build.mjs` builds the public showcase at <https://ccvs.corbet.ch> from the
+rendered PDFs and previews under `outputs/cvl` into `target/site`; `wrangler deploy` in that
+directory publishes it as the Worker `ccvs`. Pages: the catalogue at `/`, a style at `/<style>/`,
+a substyle at `/<style>/<substyle>/`. With `--hosts` the generator links and routes the nested
+hosts `<style>.ccvs.corbet.ch` and `<substyle>.<style>.ccvs.corbet.ch` instead; the Worker
+already answers on both.
