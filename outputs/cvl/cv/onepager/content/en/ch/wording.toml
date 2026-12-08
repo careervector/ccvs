@@ -1,2 +1,92 @@
-# Shared CV wording for onepager. Empty in the public showcase: the header shows the profile; a workspace fills the fields listed in scaffold.toml.
+# One clear task sentence per station (user, 2026-12-06), from Harvard D+; experience groups and station headings follow
+# the user's Eraneos CV (2026-11-11).
+# This personal content is reference-only for other candidates. See README.md.
 [cv]
+headline = "AI & Data Analytics | Strategy & Transformation"
+location = "Zurich, Switzerland"
+languages = "DE: C2, EN: C1+"
+summary = "I am a physicist focused on AI, with a background in psychology and hands-on experience combining data analysis, software development and corporate finance. At COVENDIT, I used AI to cut research time by 80%; at Swisscom, I identified CHF 100'000+ in savings potential. I care about AI that works in day-to-day business: I clarify requirements and translate between business teams and IT."
+allow_thin = true
+skills = [
+  "AI & Data: Large Language Models (LLMs) · RAG · Embeddings · Machine Learning · Data Analysis",
+  "Software: Python · Rust · TypeScript · SQL · Git · CI/CD · Kubernetes · PostgreSQL",
+  "Finance: Financial Modelling · Valuation (DCF, Multiples) · Project Finance · Business Cases",
+]
+
+[[cv.experience_groups]]
+title = "Business & AI Consulting – Investment, Cloud, Aerospace"
+organisations = "CENVION, Swisscom, Airbus Defence & Space"
+period = "July 2023 – June 2026"
+entry_ids = ["cenvion", "swisscom", "airbus"]
+
+[[cv.experience_groups]]
+title = "Head of Business Development & Consultant"
+organisations = "A Softer Space & Corbet Consulting, CH, DE, IS, UK"
+period = "January 2018 – June 2023"
+entry_ids = ["consulting-venture"]
+
+[[cv.experience_groups]]
+title = "Investment Analyst & Junior Consultant M&A"
+organisations = "COVENDIT & NEXGEN, Frankfurt"
+period = "April 2022 – June 2022"
+entry_ids = ["covendit", "nexgen"]
+
+[[cv.experience]]
+id = "cenvion"
+heading = "CENVION, Wollerau | Associate Infrastructure Investing"
+bullet = "Developed an AI search that makes internal project and portfolio knowledge searchable"
+
+[[cv.experience]]
+id = "swisscom"
+heading = "Swisscom, Bern + Zurich | AI & Cloud Consultant, Cloud Advisory Project (via CDI)"
+bullet = "Presented cloud investments to the SteerCo and identified over CHF 100'000 in savings potential"
+
+[[cv.experience]]
+id = "airbus"
+heading = "Airbus Defence & Space, Ingolstadt | AI/ML Master's Thesis, Certification (Airworthiness)"
+bullet = "Analysed over 20 years of safety data with machine learning for risk and cost analyses"
+
+[[cv.experience]]
+id = "consulting-venture"
+bullet = "Built a consulting business across four European markets with mid-six-figure revenue"
+
+[[cv.experience]]
+id = "covendit"
+bullet = "Automated company screening for M&A mandates with AI and cut research time by 80%"
+
+[[cv.experience]]
+id = "nexgen"
+bullet = "Translated banking rules (BAIT, MaRisk) into cloud migration guidance for large banks"
+
+[[cv.education]]
+id = "scholarships"
+heading = "Scholarships"
+role = "Studienstiftung des deutschen Volkes (top 1%) · CDI (top 4%, fully funded) · Sandvoss (M.Sc. & B.Sc.)"
+
+[[cv.education]]
+id = "executive-education"
+heading = "Executive Education"
+role = "Collège des Ingénieurs (CDI) · Paris – Munich – Turin · Average grade: A (GPA 4.0)"
+
+[[cv.education]]
+id = "physics-degrees"
+heading = "M.Sc. & B.Sc. Physics"
+role = "Goethe University Frankfurt · Grade: 6.0 (CH) | 1.0 (DE) | GPA 4.0"
+
+[[cv.education]]
+id = "psychology-degree"
+heading = "B.Sc. Psychology"
+role = "Goethe University Frankfurt · Grade: 5.6 (CH) | 1.6 (DE) | GPA 3.7"
+
+[[cv.education]]
+id = "matura"
+heading = "Matura (Abitur)"
+role = "Grade: 6.0 (CH) | 1.0 (DE) · Top of graduating class · Maths Olympiad · Student Academy"
+
+[[cv.projects]]
+id = "careervector-jobcache"
+heading = "CareerVector & JobCache"
+url = "https://careervector.corbet.ch"
+link_label = "careervector.corbet.ch"
+role = "AI-assisted application tracking & CV creation · Web, desktop & terminal · live since 2025"
+bullet = "JobCache: enabled continuous, distributed import & deduplication of CH/EU job ads with 91 Rust adapters"

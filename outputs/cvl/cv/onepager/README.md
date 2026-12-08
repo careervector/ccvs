@@ -10,7 +10,7 @@ with a bold label), experience (groups with a title, an
 role" heading and one bullet), education and independent projects.
 
 Every field is optional; content a leaf leaves empty is not rendered. The
-public showcase leaves are empty, so they print the profile header only. The
+public showcase shows the owner's CV (`content/<language>/ch/wording.toml`). The
 fields are listed in [`scaffold.toml`](scaffold.toml); the design settings live
 in [`../../shared/onepager/defaults.toml`](../../shared/onepager/defaults.toml)
 under `[one_pager]`, and the line-count bounds in [`contract.toml`](contract.toml).

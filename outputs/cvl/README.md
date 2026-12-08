@@ -101,8 +101,8 @@ Both ship a red `standard` and a blue `blue` substyle, Modern also a blue
 (centred header, summary from the left margin, larger oval portrait on the right)
 and `oval-competencies` (oval-right with up to seven competencies, chosen per
 application, as one dotted line below the summary, and three projects and
-three engagement entries picked per application on page 2); their public showcase
-leaves are empty and print the profile header. Harvard and Cluster
+three engagement entries picked per application on page 2); their showcase
+shows the owner's CV like Harvard and Cluster. Harvard and Cluster
 `timeline` are copies of their default substyle until designed. The defaults are Harvard D+ for
 CV and Harvard frame for CL. All styles declare their page presets;
 Harvard's station and five-line-summary contracts apply only to Harvard.

@@ -1,2 +1,156 @@
-# Shared CV wording for modern. Empty in the public showcase: the header shows the profile; a workspace fills the fields listed in scaffold.toml.
+# Two-page selection from Harvard D+ in the Onepager design; experience groups and
+# station headings follow the user's Eraneos CV (2026-11-11), up to four bullets per
+# station, the same number at every station (user, 2026-12-06). Projects and
+# engagement follow on page 2.
+# This personal content is reference-only for other candidates. See README.md.
 [cv]
+headline = "AI & Data Analytics | Strategy & Transformation"
+location = "Zurich, Switzerland"
+languages = "DE: C2, EN: C1+"
+summary = "I am a physicist focused on AI, with a background in psychology and hands-on experience combining data analysis, software development and corporate finance. At COVENDIT, I used AI to cut research time by 80%; at Swisscom, I identified CHF 100'000+ in savings potential. I care about AI that works in day-to-day business: I clarify requirements and translate between business teams and IT."
+allow_thin = true
+skills = [
+  "LLM Engineering: Large Language Models (LLMs) · RAG · Embeddings · Vector Search · Evaluations",
+  "Agentic Systems: AI Agents · Multi-Agent Systems · Model Context Protocol (MCP) · Agent SDKs · Tool Use",
+  "Data Science & ML: Statistics · Machine Learning · Time Series · Predictive Modelling · Experiments · R",
+  "Software Engineering: Python · Rust · Go · Java · TypeScript · JavaScript · Bash · SQL · Git · CI/CD · Testing",
+  "Key technologies: Claude Code · Codex · OpenCode · PostgreSQL · Kubernetes · OpenTofu",
+  "Corporate Finance: Financial Modelling · Valuation · DCF · Multiples · Project Finance · NPV · IRR · DSCR",
+  "Transformation: Target Operating Model (TOM) · Change Management · AI Adoption · Cost Transformation",
+]
+
+[[cv.experience_groups]]
+title = "Business & AI Consulting – Investment, Cloud, Aerospace"
+organisations = "CENVION, Swisscom, Airbus Defence & Space"
+period = "July 2023 – June 2026"
+entry_ids = ["cenvion", "swisscom", "airbus"]
+
+[[cv.experience_groups]]
+title = "Head of Business Development & Consultant"
+organisations = "A Softer Space & Corbet Consulting, CH, DE, IS, UK"
+period = "January 2018 – June 2023"
+entry_ids = ["consulting-venture"]
+
+[[cv.experience_groups]]
+title = "Investment Analyst & Junior Consultant M&A"
+organisations = "COVENDIT & NEXGEN, Frankfurt"
+# Starts page 2, so the group is not split between COVENDIT and NEXGEN.
+new_page = true
+period = "April 2022 – June 2022"
+entry_ids = ["covendit", "nexgen"]
+
+[[cv.experience]]
+id = "cenvion"
+heading = "CENVION, Wollerau | Associate Infrastructure Investing"
+bullets = [
+  "Introduced Claude for investment reporting; embedded GenAI in team analysis and reporting workflows",
+  "Developed RAG-based AI search across project and portfolio data; made internal knowledge searchable",
+  "Built Excel project-finance models; analysed cash flows, returns and financing scenarios",
+]
+
+[[cv.experience]]
+id = "swisscom"
+heading = "Swisscom, Bern + Zurich | AI & Cloud Consultant, Cloud Advisory Project (via CDI)"
+bullets = [
+  "Presented eight-figure infrastructure investments in SteerCo; discussed options with senior stakeholders",
+  "Supported CHF 10m+ supplier negotiations; identified CHF 100k+ immediate savings potential",
+  "Modelled cloud economics and 2× compute density under DC constraints; selected for TOM workstream",
+]
+
+[[cv.experience]]
+id = "airbus"
+heading = "Airbus Defence & Space, Ingolstadt | AI/ML Master's Thesis, Certification (Airworthiness)"
+bullets = [
+  "Analysed 20+ years of safety-critical data with ML; produced signals for risk and cost analyses",
+  "Single case: quantified six-figure annual savings potential; triggered eight-figure multi-site investment",
+  "Tailored 0-to-1 AI pilot to three departments’ objectives; secured stakeholder buy-in with business case",
+]
+
+[[cv.experience]]
+id = "consulting-venture"
+bullets = [
+  "Scaled trusted-advisor consulting sales to mid-six-figure revenue across four European markets",
+  "Delivered management | IT engagements across leadership | process | cloud | DLT from analysis to delivery",
+  "Managed project P&L end to end: acquisition, proposals, pricing, contracts, budgets, margins, cash flow",
+]
+
+[[cv.experience]]
+id = "covendit"
+heading = "COVENDIT, Frankfurt | Investment Banking Analyst (Working Student)"
+bullets = [
+  "Supported live buy- and sell-side M&A mandates; built DCF/multiples Excel models, teasers and IMs",
+  "Built AI-assisted longlisting before ChatGPT; automated target screening and cut research time by 80%",
+  "Advised PE clients on targets; won a retainer and received an Associate-level return offer",
+]
+
+[[cv.experience]]
+id = "nexgen"
+heading = "NEXGEN, Frankfurt | Junior Consultant Banking Technology & Regulation (Working Student)"
+bullets = [
+  "BAIT | MaRisk: Translated rules for T+1 settlement into Tier-1 banking IT cloud migration guidance",
+  "Diagnosed an ETL bottleneck for a client pitch; cut processing time by 99%, from 24 hours to 15 minutes",
+  "Prepared regulatory/IT analysis for thought leadership and pitches; supported business development",
+]
+
+[[cv.education]]
+id = "scholarships"
+heading = "Scholarships"
+role = "Studienstiftung des deutschen Volkes (top 1%) · CDI (top 4%, fully funded) · Sandvoss (M.Sc. & B.Sc.)"
+
+[[cv.education]]
+id = "executive-education"
+heading = "Executive Education"
+role = "Collège des Ingénieurs (CDI) · Paris – Munich – Turin · Average grade: A (GPA 4.0)"
+
+[[cv.education]]
+id = "physics-degrees"
+heading = "M.Sc. & B.Sc. Physics"
+role = "Goethe University Frankfurt · Grade: 6.0 (CH) | 1.0 (DE) | GPA 4.0"
+
+[[cv.education]]
+id = "psychology-degree"
+heading = "B.Sc. Psychology"
+role = "Goethe University Frankfurt · Grade: 5.6 (CH) | 1.6 (DE) | GPA 3.7"
+
+[[cv.education]]
+id = "matura"
+heading = "Matura (Abitur)"
+role = "Grade: 6.0 (CH) | 1.0 (DE) · Top of graduating class · Maths Olympiad · Student Academy"
+
+[[cv.projects]]
+id = "careervector-jobcache"
+heading = "CareerVector & JobCache"
+url = "https://careervector.corbet.ch"
+link_label = "careervector.corbet.ch"
+role = "AI-native career platform & job-data pipeline · live since 2025"
+bullets = [
+  "CareerVector: AI-native career platform across collaborative web, desktop & terminal workflows with Typst",
+  "JobCache: built 91 Rust adapters for continuous, distributed ingestion & deduplication of CH/EU job ads",
+]
+
+[[cv.projects]]
+id = "private-ai-cloud"
+heading = "Private AI & Cloud Platform"
+role = "Digitally sovereign production platform for 10+ users · since 2024"
+bullets = [
+  "Operated 30+ private services and 100+ TB with SSO, monitoring, automated backups & disaster recovery",
+  "Ran local LLMs & AI agents in production on shared GPU infrastructure | >90% lower cost than public cloud",
+]
+
+[[cv.engagement]]
+id = "crisis-support"
+heading = "Harm Reduction & Crisis Support"
+role = "Crisis intervention & acute support | First aid | psychosocial de-escalation"
+bullets = [
+  "Intervened in life-threatening situations multiple times; provided first aid and ensured EMS handover",
+  "De-escalated acute psychosocial crises; stabilised, oriented and referred people to specialist support",
+]
+
+[[cv.engagement]]
+id = "mentoring"
+heading = "Counselling, Mentoring & Student Representation"
+role = "Online youth counselling | cross-disciplinary knowledge transfer"
+bullets = [
+  "One of few male Kids Hotline counsellors; supported youth on identity, body image & self-doubt",
+  "Co-developed psychology mentoring across cohorts; supported Physics Student Council & Night of Science",
+]

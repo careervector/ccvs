@@ -35,7 +35,7 @@ first line as below their last.
 | `style.toml` | `de-ch` / `en-ch`, portrait A4, exactly two pages; substyles `standard` (default, red), `oval-competencies` (blue, competencies below the summary; replaced the `timeline` copy on 2026-12-07), `blue`, `centred` and `oval-right` (blue); no empty slots |
 | `contract.toml` | Content fields, PDF policy and upper bounds per measured line kind (`modern-*`) |
 | `scaffold.toml` | Blank document fields |
-| `content/<language>/ch/wording.toml` | Empty `[cv]` table in the public showcase |
+| `content/<language>/ch/wording.toml` | The owner's CV, shared by every substyle's showcase |
 | `blue/substyle.toml` | The four accent colours in #3768B0; nothing else changes |
 | `layout.typ` | Renderer; an empty record prints the header and a continuation header on page 2 |
 | `../../shared/modern/defaults.toml` | The Onepager defaults under `[modern]` with wider gaps, plus `max_bullets = 4` and the page-filling weights |
