@@ -37,11 +37,11 @@ outputs/cvl/
 │   ├── modern/
 │   │   ├── style.toml, contract.toml, scaffold.toml, layout.typ
 │   │   ├── content/{de,en}/ch/wording.toml
-│   │   └── {standard,oval-kompetenzen,blau,zentriert,oval-rechts}/{de,en}/ch/<leaf>
+│   │   └── {standard,oval-competencies,blue,centred,oval-right}/{de,en}/ch/<leaf>
 │   └── onepager/
 │       ├── style.toml, contract.toml, scaffold.toml, layout.typ
 │       ├── content/{de,en}/ch/wording.toml
-│       └── {standard,blau}/{de,en}/ch/<leaf>
+│       └── {standard,blue}/{de,en}/ch/<leaf>
 └── cl/
     ├── harvard/
     │   ├── style.toml, contract.toml, scaffold.toml, src/
@@ -87,8 +87,8 @@ for the exact source and override rules.
 | --- | --- | --- | --- | --- | --- | --- |
 | Harvard | d-plus, standard, compact, aligned, timeline | frame, left-rule | Archivo | de-ch / en-ch, portrait A4 | 2, 3, 4 | 1 |
 | Cluster | d-plus, standard, middle-three, middle-three-spaced, timeline | — | Archivo | de-ch / en-ch, portrait A4 | 2, 3, 4 | — |
-| Modern | standard, oval-kompetenzen, blau, zentriert, oval-rechts | — | Archivo | de-ch / en-ch, portrait A4 | 2 | — |
-| Onepager | standard, blau | — | Archivo | de-ch / en-ch, portrait A4 | 1 | — |
+| Modern | standard, oval-competencies, blue, centred, oval-right | — | Archivo | de-ch / en-ch, portrait A4 | 2 | — |
+| Onepager | standard, blue | — | Archivo | de-ch / en-ch, portrait A4 | 1 | — |
 
 Substyles are listed in order; the first is each style's default.
 This produces **78 registered PDFs / 208 pages**. The
@@ -96,10 +96,10 @@ This produces **78 registered PDFs / 208 pages**. The
 unchanged Harvard D+ pages 2–4. [Onepager](cv/onepager/README.md) sets a
 selection on one page; [Modern](cv/modern/README.md) sets the same design
 across two pages with up to four bullets per entry and an engagement section.
-Both ship a red `standard` and a blue `blau` substyle, Modern also a blue
-`zentriert` (centred header, oval portrait above the name) and `oval-rechts`
+Both ship a red `standard` and a blue `blue` substyle, Modern also a blue
+`centred` (centred header, oval portrait above the name) and `oval-right`
 (centred header, summary from the left margin, larger oval portrait on the right)
-and `oval-kompetenzen` (oval-rechts with up to seven competencies, chosen per
+and `oval-competencies` (oval-right with up to seven competencies, chosen per
 application, as one dotted line below the summary, and three projects and
 three engagement entries picked per application on page 2); their public showcase
 leaves are empty and print the profile header. Harvard and Cluster

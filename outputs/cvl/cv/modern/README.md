@@ -32,11 +32,11 @@ first line as below their last.
 
 | Path | State |
 | --- | --- |
-| `style.toml` | `de-ch` / `en-ch`, portrait A4, exactly two pages; substyles `standard` (default, red), `oval-kompetenzen` (blue, competencies below the summary; replaced the `timeline` copy on 2026-12-07), `blau`, `zentriert` and `oval-rechts` (blue); no empty slots |
+| `style.toml` | `de-ch` / `en-ch`, portrait A4, exactly two pages; substyles `standard` (default, red), `oval-competencies` (blue, competencies below the summary; replaced the `timeline` copy on 2026-12-07), `blue`, `centred` and `oval-right` (blue); no empty slots |
 | `contract.toml` | Content fields, PDF policy and upper bounds per measured line kind (`modern-*`) |
 | `scaffold.toml` | Blank document fields |
 | `content/<language>/ch/wording.toml` | Empty `[cv]` table in the public showcase |
-| `blau/substyle.toml` | The four accent colours in #3768B0; nothing else changes |
+| `blue/substyle.toml` | The four accent colours in #3768B0; nothing else changes |
 | `layout.typ` | Renderer; an empty record prints the header and a continuation header on page 2 |
 | `../../shared/modern/defaults.toml` | The Onepager defaults under `[modern]` with wider gaps, plus `max_bullets = 4` and the page-filling weights |
 
@@ -54,20 +54,20 @@ The summary has at most five lines. Stations keep their fixed gap
 (`group_gap_stretch`), the competencies their fixed room (`skills_stretch = 0`);
 part of a page's remaining height may stay free at its foot (`page_end_stretch`).
 
-Substyle `zentriert` (blue) sets `header_align = "center"`: a small portrait
+Substyle `centred` (blue) sets `header_align = "center"`: a small portrait
 (`centered_portrait_height_mm`, e.g. an oval cut-out with a transparent edge)
 above centred name, headline and contact rows, then the justified summary in a
 centred column (`centered_summary_width_percent`) with the same room above and
 below (`centered_summary_gap_pt`). The compact header on further pages is
 centred as well.
 
-Substyle `oval-rechts` (blue) sets `header_align = "center-right"`: centred
+Substyle `oval-right` (blue) sets `header_align = "center-right"`: centred
 name, headline and contact rows above the justified summary, which starts at
 the left margin and fills the left column; the portrait sits at the top right
 (`side_portrait_height_mm`, an oval cut-out of 42 mm). `summary_justify = false`
 would set the summary flush left instead.
 
-Substyle `oval-kompetenzen` (blue) is `oval-rechts` with
+Substyle `oval-competencies` (blue) is `oval-right` with
 `competencies_placement = "summary"`: the core competencies stand directly
 below the summary as one line of plain text (regular weight, body size),
 items separated by a middle dot (`competencies_separator`), for example

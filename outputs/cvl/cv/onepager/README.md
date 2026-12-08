@@ -18,8 +18,8 @@ The summary uses exactly `summary_lines` lines; `allow_thin` admits lines
 below 95 % fill. The page never shrinks type: content that does not fit fails
 the one-page check.
 
-Substyles: `standard` keeps the red accent of the shared defaults; `blau`
-([`blau/substyle.toml`](blau/substyle.toml)) changes only the four accent
+Substyles: `standard` keeps the red accent of the shared defaults; `blue`
+([`blue/substyle.toml`](blue/substyle.toml)) changes only the four accent
 colours to the blue of the user's Word CV (#3768B0). Geometry, type sizes and
 line contracts are identical, so a record renders on the same lines in both.
 

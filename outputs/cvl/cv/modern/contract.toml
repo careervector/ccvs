@@ -50,7 +50,7 @@ kind = "modern-skill"
 minimum = 0
 maximum = 8
 
-# Core competencies below the summary (substyle oval-kompetenzen): at most
+# Core competencies below the summary (substyle oval-competencies): at most
 # seven, on one line or, if they do not fit, two.
 [[metric_rules]]
 kind = "modern-competencies"

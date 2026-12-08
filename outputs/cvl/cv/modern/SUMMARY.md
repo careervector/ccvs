@@ -5,11 +5,11 @@ As of 7 December 2026. Summary by Carmen, for Julian's information.
 ## Modern substyles (two A4 pages each)
 
 - **standard** (red): the base form. Name on the left, 3:4 photo on the right, core competencies as a section of their own.
-- **blau**: like standard, only in blue (#3768B0).
-- **zentriert** (blue): a small oval photo (20 mm) above the centred name, the summary in a narrower column (78 %).
-- **oval-rechts** (blue): name centred, summary justified from the left margin, a 42 mm oval photo at the top right.
-- **oval-kompetenzen** (blue, new): header as in oval-rechts. Up to 7 competencies stand as one line separated by «·» below the summary; the core competencies section is dropped. Each application picks at most 3 projects and 3 engagement entries that fit the position.
-- Also **onepager/blau**: the Onepager in blue, with the summary, justification and page filling taken over from modern.
+- **blue**: like standard, only in blue (#3768B0).
+- **centred** (blue): a small oval photo (20 mm) above the centred name, the summary in a narrower column (78 %).
+- **oval-right** (blue): name centred, summary justified from the left margin, a 42 mm oval photo at the top right.
+- **oval-competencies** (blue, new): header as in oval-right. Up to 7 competencies stand as one line separated by «·» below the summary; the core competencies section is dropped. Each application picks at most 3 projects and 3 engagement entries that fit the position.
+- Also **onepager/blue**: the Onepager in blue, with the summary, justification and page filling taken over from modern.
 
 ## Fixed spacing
 
@@ -27,10 +27,10 @@ For all modern substyles:
 
 Per substyle:
 
-- zentriert: about 10 pt above and below the summary.
-- oval-rechts: contact → summary and summary → rule 20 pt visible each.
-- oval-kompetenzen: summary → competencies line 18 pt.
-- Julian's content in oval-kompetenzen: stations 16 pt instead of 22 pt, so the whole work experience fits on page 1. This is a setting for his content, not for the style.
+- centred: about 10 pt above and below the summary.
+- oval-right: contact → summary and summary → rule 20 pt visible each.
+- oval-competencies: summary → competencies line 18 pt.
+- Julian's content in oval-competencies: stations 16 pt instead of 22 pt, so the whole work experience fits on page 1. This is a setting for his content, not for the style.
 
 ## Common ground
 
@@ -47,6 +47,6 @@ Per substyle:
 - Page 2 starts explicitly, with `new_page` on a group or with `page_break_before`.
 - Summary at most 5 lines, each line filled to 95–100 % (except with `allow_thin`).
 - 1–4 bullets per entry, and every station has the same number.
-- In oval-kompetenzen: at most 7 competencies on at most 2 lines, at most 3 projects and 3 engagement entries.
+- In oval-competencies: at most 7 competencies on at most 2 lines, at most 3 projects and 3 engagement entries.
 - Adjustable per position: each application picks competencies, projects and engagement entries in its `application.toml` (`competencies`, `project_ids`, `engagement_ids`).
 - Evidenced content only: everything comes from the checked Harvard CV or from `stations.toml`. Nothing is invented.
