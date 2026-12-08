@@ -60,7 +60,9 @@ FSL-1.1-ALv2, see `LICENSE.md`.
 
 `node .agent/site/build.mjs` builds the public showcase at <https://ccvs.corbet.ch> from the
 rendered PDFs and previews under `outputs/cvl` into `target/site`; `wrangler deploy` in that
-directory publishes it as the Worker `ccvs`. Pages: the catalogue at `/`, a style at `/<style>/`,
-a substyle at `/<style>/<substyle>/`. With `--hosts` the generator links and routes the nested
-hosts `<style>.ccvs.corbet.ch` and `<substyle>.<style>.ccvs.corbet.ch` instead; the Worker
-already answers on both.
+directory publishes it as the Worker `ccvs`. Pages: the catalogue at <https://ccvs.corbet.ch>, a
+style at `<style>.ccvs.corbet.ch`, a substyle at `<substyle>.<style>.ccvs.corbet.ch` (also as paths:
+`/<style>/`, `/<style>/<substyle>/`). The Worker's only route is `ccvs.corbet.ch`; the nested names
+reach it through the Frankfurt edge (workloads `brh-fra-k8s/edge`, DNS in infra `cloud/tofu/cf-fra`).
+A new style needs a pair of names there (certificate `ccvs-edge` and `edge_names`); a new substyle
+needs nothing.
