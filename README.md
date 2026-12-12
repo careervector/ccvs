@@ -23,7 +23,7 @@ the CareerVector family (`ccv` plus `s` for styles).
 
 Packaging: the crate embeds the text files (TOML, Typst, Markdown, JSON, TXT), about
 100 KB. Binary assets (showcase PDF and PNG renders, fonts) stay in the repository
-and are not published; fonts come from ctypst's `document-fonts`. `STYLES_ROOT` is
+and are not published; fonts come from ctyp's `document-fonts`. `STYLES_ROOT` is
 the crate's source directory, so the binary files are only there in a repository
 checkout. The directory layout is also what an npm or JSR package would ship; that
 package is not published.
