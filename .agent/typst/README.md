@@ -95,12 +95,13 @@ material and explicit choices; a possible spelling match is not proof of error.
 
 ### Staying on the latest release
 
-`Cargo.toml` and the engine manifest require cletter and ctypst as semver
-ranges (`0.4.2` means at least 0.4.2 and below 0.5). cletter in turn requires
+The engine manifest requires cletter and ctyp as semver ranges (`0.4.2` means
+at least 0.4.2 and below 0.5); the ccvs `Cargo.toml` names only ctyp (feature
+`correspondence`, which re-exports cletter). cletter in turn requires
 cnice, cdate and cink as ranges, and `cletter::typst::packages()` pins its
 Typst imports to whichever compatible releases Cargo resolved. To move to the
 latest compatible releases, run `cargo update` (or
-`cargo update -p cletter -p cnice -p cdate -p cink -p ctypst`), rebuild with
+`cargo update -p cletter -p cnice -p cdate -p cink -p ctyp`), rebuild with
 `bash ./cv setup --from-source`, run `bash ./cv check`, and commit
 `Cargo.lock`. No Typst source changes. A new incompatible release line, such
 as cletter 0.5, needs a deliberate requirement change.

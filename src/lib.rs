@@ -23,7 +23,7 @@ pub const STYLES_ROOT: &str = env!("CARGO_MANIFEST_DIR");
 /// Normalize a locale in `language-country` form.
 pub fn normalize_locale(value: &str) -> Result<String> {
     use anyhow::ensure;
-    let value = cletter::normalize_locale_id(value);
+    let value = ctyp::correspondence::normalize_locale_id(value);
     let (language, country) = value
         .split_once('-')
         .context("locale must be language-country")?;
