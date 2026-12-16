@@ -23,6 +23,11 @@ regex = "1.12"
 serde_json = "1.0"
 toml = "1.1"
 
+# The showcase renderer (examples/render.rs): the full engine, only for this repository.
+[dev-dependencies]
+ctyp = { version = "0.2", default-features = false, features = ["correspondence", "document-fonts", "pdf-normalize", "raster"] }
+png = "0.18"
+
 [lints.rust]
 unsafe_code = "forbid"
 

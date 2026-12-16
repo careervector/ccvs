@@ -56,6 +56,16 @@ engine package files are embedded.
 
 FSL-1.1-ALv2, see `LICENSE.md`.
 
+## Rendering the showcase
+
+`cargo run --release --example render -- [filter ...]` renders the leaves through ctyp (the
+products' engine: document fonts, correspondence packages, `@local/ccvl` from `.agent/typst`) and
+writes each leaf's `pdf/` and `preview/` (PNG, 144 dpi). A filter is part of a leaf path below
+`outputs/cvl/` (`modern`, `modern/blue`, `cv/harvard/d-plus/en`); none renders every leaf. The
+leaves read the owner's profile and signature from `inputs/` (`profile.toml`,
+`assets/images/signatures/signature.png`), which is git-ignored: copy it from the owner's
+CareerVector workspace.
+
 ## Showcase site
 
 `node .agent/site/build.mjs` builds the public showcase at <https://ccvs.corbet.ch> from the
@@ -65,4 +75,13 @@ style at `<style>.ccvs.corbet.ch`, a substyle at `<substyle>.<style>.ccvs.corbet
 `/<style>/`, `/<style>/<substyle>/`). The Worker's only route is `ccvs.corbet.ch`; the nested names
 reach it through the Frankfurt edge (workloads `brh-fra-k8s/edge`, DNS in infra `cloud/tofu/cf-fra`).
 A new style needs a pair of names there (certificate `ccvs-edge` and `edge_names`); a new substyle
-needs nothing.
+needs nothing. The Worker and its custom domain are declared by the `wrangler.toml` that
+`build.mjs` generates.
+
+<https://ccvs.corbet.ch/compare/> shows any substyles side by side, page by page, in either
+language; the query string holds the comparison (`?v=modern/blue,harvard/d-plus:cv-3&l=en`), so a
+comparison is a link. Asset URLs carry a content hash, so a new render shows on reload.
+
+`.agent/site/publish.sh [filter ...]` is one round of the style loop: it refuses uncommitted
+changes, renders the selected leaves, commits and pushes the renders, builds the site and deploys
+it.
