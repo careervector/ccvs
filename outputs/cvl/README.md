@@ -13,8 +13,8 @@ The hierarchy is **document → style → substyle → language → country**.
 
 ```text
 outputs/cvl/
-├── profile.toml                         # approved render identity
-├── assets/                              # approved shared profile assets
+├── ../../inputs/profile.toml            # approved render identity
+├── ../../inputs/assets/                 # approved shared profile assets
 ├── shared/                              # each family's chosen sharing
 │   ├── harvard/{defaults.toml,style.typ,application.typ,style.toml}
 │   ├── cluster/defaults.toml

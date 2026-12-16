@@ -13,7 +13,7 @@ the CareerVector family (`ccv` plus `s` for styles).
 
 - `outputs/<document>/<style>/` — style trees with `contract.toml`, `scaffold.toml`,
   `style.toml`, substyles, Typst sources, content records and the checked-in showcase.
-  Twelve styles carry a contract: `cvl/cv/{cluster,harvard,modern,onepager}`,
+  Four styles carry a contract: `cvl/cv/{cluster,harvard,modern,onepager}`,
   `cvl/cl/harvard`, and a header-only `scaffold` for audio, chatbot, flyers,
   portfolios, presentations, videos and web.
 - `.agent/typst/` — shared Typst templates and fonts.
