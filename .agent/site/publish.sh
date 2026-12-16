@@ -40,4 +40,4 @@ node .agent/site/build.mjs
 token="$(sops --decrypt "$HOME/agents/knowledge/secrets/cloudflare.yml" | yq -r '.careervector_workers_deploy_token')"
 account="$(sops --decrypt "$HOME/agents/knowledge/secrets/cloudflare.yml" | yq -r '.account_id')"
 (cd target/site && CLOUDFLARE_API_TOKEN="$token" CLOUDFLARE_ACCOUNT_ID="$account" wrangler deploy)
-echo "live: https://ccvs.corbet.ch/compare/ ($(git rev-parse --short HEAD))"
+echo "live: https://ccvs.corbet.ch/compare/ ($(git rev-parse --short HEAD); every Cloudflare location within about a minute)"
