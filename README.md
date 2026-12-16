@@ -13,9 +13,8 @@ the CareerVector family (`ccv` plus `s` for styles).
 
 - `outputs/<document>/<style>/` — style trees with `contract.toml`, `scaffold.toml`,
   `style.toml`, substyles, Typst sources, content records and the checked-in showcase.
-  Four styles carry a contract: `cvl/cv/{cluster,harvard,modern,onepager}`,
-  `cvl/cl/harvard`, and a header-only `scaffold` for audio, chatbot, flyers,
-  portfolios, presentations, videos and web.
+  Five styles carry a contract: `cvl/cv/{cluster,harvard,modern,onepager}` and
+  `cvl/cl/harvard`.
 - `.agent/typst/` — shared Typst templates (fonts come from ctyp's `document-fonts`).
 - `src/` — the Rust crate: `catalogue()`, `Style::contract()`, `load_contract()`,
   `validate_contract()`, `normalize_locale()`, plus `file()`/`files()` for the embedded
