@@ -16,13 +16,13 @@ the CareerVector family (`ccv` plus `s` for styles).
   Four styles carry a contract: `cvl/cv/{cluster,harvard,modern,onepager}`,
   `cvl/cl/harvard`, and a header-only `scaffold` for audio, chatbot, flyers,
   portfolios, presentations, videos and web.
-- `.agent/typst/` — shared Typst templates and fonts.
+- `.agent/typst/` — shared Typst templates (fonts come from ctyp's `document-fonts`).
 - `src/` — the Rust crate: `catalogue()`, `Style::contract()`, `load_contract()`,
   `validate_contract()`, `normalize_locale()`, plus `file()`/`files()` for the embedded
   text files.
 
 Packaging: the crate embeds the text files (TOML, Typst, Markdown, JSON, TXT), about
-100 KB. Binary assets (showcase PDF and PNG renders, fonts) stay in the repository
+100 KB. Binary assets (showcase PDF and PNG renders) stay in the repository
 and are not published; fonts come from ctyp's `document-fonts`. `STYLES_ROOT` is
 the crate's source directory, so the binary files are only there in a repository
 checkout. The directory layout is also what an npm or JSR package would ship; that

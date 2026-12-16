@@ -20,7 +20,7 @@ other by relative paths. The version is the style interface version: its
 major number matches the style `api`, and it changes only with an incompatible
 interface change, together with every style import.
 Because the files are compiled in, they belong to the runtime identity: a
-change here needs a rebuilt binary. Fonts stay data in `fonts/`.
+change here needs a rebuilt binary. Fonts come from ctyp's `document-fonts`; this package carries none.
 
 Inside a package, absolute paths name package files. The two loaders therefore
 read workspace files through a function that the calling style defines in its

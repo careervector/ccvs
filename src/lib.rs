@@ -151,8 +151,6 @@ mod tests {
             ".agent/typst/typst.toml",
             ".agent/typst/lib.typ",
             ".agent/typst/document-settings.json",
-            ".agent/typst/fonts/NOTICE.md",
-            ".agent/typst/fonts/OFL-1.1.txt",
         ] {
             assert!(file(path).is_some(), "{path} is not embedded");
         }
