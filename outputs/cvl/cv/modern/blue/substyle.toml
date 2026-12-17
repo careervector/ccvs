@@ -2,7 +2,7 @@
 # Word CV (2026-11-05) instead of red. Only colours change; geometry, type sizes
 # and line contracts stay those of the shared modern defaults.
 [modern]
-name_color = "#3768B0"
+name_color = "#2E7D32"
 section_color = "#3768B0"
 rule_color = "#3768B0"
 group_title_color = "#3768B0"
