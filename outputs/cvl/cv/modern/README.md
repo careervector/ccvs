@@ -1,4 +1,4 @@
-# Modern CV style
+# Modern
 
 A short summary of the substyles, spacing and hard rules for the
 owner is in [SUMMARY.md](SUMMARY.md).

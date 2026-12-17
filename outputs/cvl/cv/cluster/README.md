@@ -1,4 +1,4 @@
-# Cluster CV — D+
+# Cluster
 
 The cluster CV opens with a clustered first page and continues with the
 unchanged Harvard D+ pages 2–4. It ships in the Harvard presets: two, three
