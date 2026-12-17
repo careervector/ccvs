@@ -145,6 +145,64 @@ mod tests {
         assert_eq!(embedded, on_disk);
     }
 
+    /// Every style that has a designed substyle declares the plain names a reader sees:
+    /// `name` for the style and `substyle_names.<id>` for each designed substyle, never derived from prose.
+    #[test]
+    fn every_designed_substyle_has_a_declared_name() {
+        fn walk(dir: &std::path::Path, out: &mut Vec<std::path::PathBuf>) {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    walk(&path, out);
+                } else if path.file_name().is_some_and(|n| n == "style.toml") {
+                    out.push(path);
+                }
+            }
+        }
+        let mut files = Vec::new();
+        walk(
+            &std::path::Path::new(STYLES_ROOT).join("outputs"),
+            &mut files,
+        );
+        let mut checked = 0;
+        let blank = |v: Option<&toml::Value>| {
+            v.and_then(toml::Value::as_str)
+                .is_none_or(|s| s.trim().is_empty())
+        };
+        for path in files {
+            let style: toml::Table = toml::from_str(&std::fs::read_to_string(&path).unwrap())
+                .unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+            let list = |key: &str| -> Vec<&str> {
+                style
+                    .get(key)
+                    .and_then(toml::Value::as_array)
+                    .map(|a| a.iter().filter_map(toml::Value::as_str).collect())
+                    .unwrap_or_default()
+            };
+            let empty = list("empty_substyles");
+            let designed: Vec<&str> = list("substyles")
+                .into_iter()
+                .filter(|s| !empty.contains(s))
+                .collect();
+            if style.get("empty").and_then(toml::Value::as_bool) == Some(true)
+                || designed.is_empty()
+            {
+                continue;
+            }
+            assert!(!blank(style.get("name")), "{}: no `name`", path.display());
+            let names = style.get("substyle_names").and_then(toml::Value::as_table);
+            for substyle in designed {
+                assert!(
+                    !blank(names.and_then(|t| t.get(substyle))),
+                    "{}: no `substyle_names.{substyle}`",
+                    path.display()
+                );
+                checked += 1;
+            }
+        }
+        assert!(checked >= 17, "only {checked} designed substyles found");
+    }
+
     #[test]
     fn engine_package_files_are_embedded() {
         for path in [

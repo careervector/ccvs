@@ -5,6 +5,8 @@
 # competencies as one dotted line below the summary (replaces the former
 # timeline copy, user 2026-12-07).
 id = "modern"
+# The plain names a reader sees: the style, and each designed substyle.
+name = "Modern"
 api = 1
 settings_adapter = "document-v1"
 documents = ["cv"]
@@ -12,6 +14,7 @@ supports_locales = ["de-ch", "en-ch"]
 pages = [2]
 default_pages = 2
 substyles = ["standard", "oval-competencies", "blue", "centred", "oval-right"]
+substyle_names = { "standard" = "Standard", "oval-competencies" = "Oval competencies", "blue" = "Blue", "centred" = "Centred", "oval-right" = "Oval right" }
 empty_substyles = []
 defaults = "../../shared/modern/defaults.toml"
 

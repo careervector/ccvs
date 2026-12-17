@@ -1,4 +1,6 @@
 id = "cluster"
+# The plain names a reader sees: the style, and each designed substyle.
+name = "Cluster"
 api = 1
 settings_adapter = "document-v1"
 documents = ["cv"]
@@ -6,6 +8,7 @@ supports_locales = ["de-ch", "en-ch"]
 pages = [2, 3, 4]
 default_pages = 4
 substyles = ["d-plus", "standard", "middle-three", "middle-three-spaced", "timeline"]
+substyle_names = { "d-plus" = "D+", "standard" = "Standard", "middle-three" = "Middle three", "middle-three-spaced" = "Middle three, spaced", "timeline" = "Timeline" }
 defaults = "../../shared/cluster/defaults.toml"
 
 [paper.defaults]

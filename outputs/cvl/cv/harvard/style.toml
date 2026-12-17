@@ -2,12 +2,15 @@
 # substyles lists every position in order and the first renders when a record
 # selects nothing. empty_substyles are slots without a design.
 id = "harvard"
+# The plain names a reader sees: the style, and each designed substyle.
+name = "Harvard"
 api = 1
 settings_adapter = "document-v1"
 documents = ["cv"]
 supports_locales = ["de-ch", "en-ch"]
 pages = [2, 3, 4]
 substyles = ["d-plus", "standard", "compact", "aligned", "timeline"]
+substyle_names = { "d-plus" = "D+", "standard" = "Standard", "compact" = "Compact", "aligned" = "Aligned", "timeline" = "Timeline" }
 default_pages = 4
 defaults = "../../shared/harvard/defaults.toml"
 
