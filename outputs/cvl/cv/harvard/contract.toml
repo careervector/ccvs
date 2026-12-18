@@ -4,9 +4,11 @@
 
 id = "harvard"
 api = 1
-content_fields = ["summary", "allow_thin"]
+content_fields = ["summary", "allow_thin", "pages"]
 shared_pages = [1, 2]
-source_files = ["src/entries-de.typ", "src/entries-en.typ"]
+# The candidate sources: the wording files whose [[cv.pages]] hold the entries. The CLI checks them
+# against layout_contract; a reusable bundle cannot carry them.
+source_files = ["content/de/ch/wording.toml", "content/en/ch/wording.toml"]
 presets = [2, 3, 4]
 summary_lines = 5
 last_line_maximum = 102

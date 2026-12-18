@@ -1,8 +1,8 @@
 content_fields = ["summary", "groups", "allow_thin"]
-# Pages 2–4 are the unchanged Harvard D+ continuation, whose entries are
-# candidate source (data in the Harvard wording.toml, rendered by src/entries.typ); like Harvard, the style is therefore not exported
-# as a reusable bundle. Pages 1 and 2 are identical across every preset.
-source_files = ["../harvard/src/entries-de.typ", "../harvard/src/entries-en.typ"]
+# Pages 2–4 are the unchanged Harvard D+ continuation, whose entries are the [[cv.pages]] of
+# the Harvard wording files (candidate sources); like Harvard, the style is therefore not
+# exported as a reusable bundle. Pages 1 and 2 are identical across every preset.
+source_files = ["../harvard/content/de/ch/wording.toml", "../harvard/content/en/ch/wording.toml"]
 shared_pages = [1, 2]
 
 [pdf]
