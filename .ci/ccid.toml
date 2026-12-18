@@ -13,6 +13,38 @@ commands = [
 ]
 cache_tools = [["rustc", "-vV"], ["cargo", "--version"]]
 cache_env = ["RUST_TOOLCHAIN", "RUSTUP_TOOLCHAIN"]
+# The files the three commands read, measured with `ccid measure-inputs --check rust` (strace of the check, then a
+# run in a copy that holds only these files): the Rust sources and examples, the build script and what it embeds
+# (`outputs/**`, `.agent/**`), the manifest, lock and toolchain files, the rustfmt files, and `.ci/**`. A commit that
+# touches none of them (README, licences, `inputs/`, `compat/`, docs) reuses the verdict. Measure again after a change
+# that gives the check a new input; `target/**` and `tmpfs` are names the tools probed for, kept as measured.
+cache_inputs = [
+  ".agent/**",
+  ".cargo/**",
+  ".ci/**",
+  ".rustfmt.toml",
+  ".rustfmt.toml/**",
+  "Cargo.lock",
+  "Cargo.toml",
+  "benches",
+  "benches/**",
+  "build",
+  "build.rs",
+  "build/**",
+  "examples/**",
+  "outputs/**",
+  "rust-toolchain",
+  "rust-toolchain.toml",
+  "rust-toolchain/**",
+  "rustfmt.toml",
+  "rustfmt.toml/**",
+  "src/**",
+  "target/**",
+  "tests",
+  "tests/**",
+  "tmpfs",
+]
+cache_inputs_measured = { tool = "dd61c61735d0604289c845018890f0e63b0db7f6", commands = "ccfda4d98d40ec6b13bce8cf97691f58445203bd39c98ac833dc0e7338762701", inputs = "de197ce75ad73503661923af14f953e4f4fbd6e6decf7266d430b1dcaa104c2a", layout = "eb2706390ee9dffd450647cf301b9ccef4e696faef0af1980444f7e65e8fb4e7", date = "2026-12-18" }
 
 [checks.pack]
 kind = "pack"
