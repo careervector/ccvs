@@ -43,7 +43,8 @@ fn main() -> ExitCode {
 fn run() -> Result<usize> {
     let repo = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let filters: Vec<String> = std::env::args().skip(1).collect();
-    let leaves: Vec<Leaf> = leaves(&repo)?
+    let generated = generated_leaves(&repo)?;
+    let leaves: Vec<Leaf> = leaves(&repo, &generated)?
         .into_iter()
         .filter(|leaf| filters.is_empty() || filters.iter().any(|f| leaf.id.contains(f.as_str())))
         .collect();
@@ -54,7 +55,7 @@ fn run() -> Result<usize> {
     let mut failed = 0;
     for leaf in &leaves {
         for target in leaf.targets()? {
-            match render(&typesetter, &repo, leaf, &target) {
+            match render(&typesetter, &repo, leaf, &target, &generated) {
                 Ok(pages) => println!("ok    {}/{} ({pages} pages)", leaf.id, target.stem),
                 Err(error) => {
                     failed += 1;
@@ -143,7 +144,37 @@ impl Leaf {
     }
 }
 
-fn leaves(repo: &Path) -> Result<Vec<Leaf>> {
+/// The leaf files the style generator makes (typst entry points, strings, layouts), by repository-relative
+/// path: the same function `build.rs` embeds, run over the source files on disk.
+fn generated_leaves(repo: &Path) -> Result<BTreeMap<String, String>> {
+    fn walk(root: &Path, dir: &Path, out: &mut Vec<(String, String)>) -> Result<()> {
+        for entry in fs::read_dir(dir)? {
+            let path = entry?.path();
+            if path.is_dir() {
+                walk(root, &path, out)?;
+            } else if matches!(
+                path.extension().and_then(|e| e.to_str()),
+                Some("toml" | "typ" | "md" | "json" | "txt")
+            ) {
+                let rel = path
+                    .strip_prefix(root)?
+                    .to_string_lossy()
+                    .replace('\\', "/");
+                out.push((rel, fs::read_to_string(&path)?));
+            }
+        }
+        Ok(())
+    }
+    let mut files = Vec::new();
+    walk(repo, &repo.join("outputs"), &mut files)?;
+    let sources: Vec<(&str, &str)> = files
+        .iter()
+        .map(|(path, text)| (path.as_str(), text.as_str()))
+        .collect();
+    Ok(ccvs::generate_leaves(&sources).into_iter().collect())
+}
+
+fn leaves(repo: &Path, generated: &BTreeMap<String, String>) -> Result<Vec<Leaf>> {
     let root = repo.join("outputs/cvl");
     let mut out = Vec::new();
     for document in ["cv", "cl"] {
@@ -153,7 +184,12 @@ fn leaves(repo: &Path) -> Result<Vec<Leaf>> {
                 for language in subdirs(&sub_dir)? {
                     for country in subdirs(&sub_dir.join(&language))? {
                         let dir = sub_dir.join(&language).join(&country);
-                        if dir.join("typst").join(format!("{document}.typ")).is_file() {
+                        let entry = dir.join("typst").join(format!("{document}.typ"));
+                        let relative = entry
+                            .strip_prefix(repo)?
+                            .to_string_lossy()
+                            .replace('\\', "/");
+                        if entry.is_file() || generated.contains_key(&relative) {
                             out.push(Leaf {
                                 id: format!("{document}/{style}/{substyle}/{language}/{country}"),
                                 dir,
@@ -182,7 +218,13 @@ fn subdirs(path: &Path) -> Result<Vec<String>> {
     Ok(names)
 }
 
-fn render(typesetter: &Typesetter, repo: &Path, leaf: &Leaf, target: &Target) -> Result<usize> {
+fn render(
+    typesetter: &Typesetter,
+    repo: &Path,
+    leaf: &Leaf,
+    target: &Target,
+    generated: &BTreeMap<String, String>,
+) -> Result<usize> {
     let entry = leaf
         .dir
         .join("typst")
@@ -191,6 +233,14 @@ fn render(typesetter: &Typesetter, repo: &Path, leaf: &Leaf, target: &Target) ->
     let mut inputs = BTreeMap::new();
     let mut request =
         CompileRequest::new(entry).binary_file("cv.json", MANIFEST.as_bytes().to_vec());
+    // The generated leaves are not files in the repository: they come with the request.
+    for (path, text) in generated {
+        request = if path.ends_with(".typ") {
+            request.source_file(format!("/{path}"), text.clone())
+        } else {
+            request.binary_file(format!("/{path}"), text.clone().into_bytes())
+        };
+    }
     if let Some(pages) = target.pages {
         inputs.insert("pages".to_owned(), pages.to_string());
         request = request.pages(PageConstraint::Exactly(pages));
