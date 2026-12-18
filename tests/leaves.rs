@@ -168,6 +168,44 @@ fn is_leaf_file(path: &str) -> bool {
         ))
 }
 
+/// The committed leaf files of the substyles in `files`: a leaf file counts when its substyle directory has a
+/// `substyle.toml`.
+fn committed_leaf_files(files: &[(String, String)]) -> Vec<&str> {
+    let has_substyle_file = |path: &str| {
+        // outputs/cvl/<document>/<style>/<substyle>/...: the substyle directory is the first five components,
+        // whether the file is `strings.toml` or the entry point under `typst/`.
+        let dir = path.split('/').take(5).collect::<Vec<_>>().join("/");
+        files
+            .iter()
+            .any(|(p, _)| *p == format!("{dir}/substyle.toml"))
+    };
+    files
+        .iter()
+        .map(|(path, _)| path.as_str())
+        .filter(|path| is_leaf_file(path) && has_substyle_file(path))
+        .collect()
+}
+
+/// A stale committed entry point of a substyle is found, as well as a stale strings or layout file.
+#[test]
+fn a_stale_committed_entry_point_is_found() {
+    let file = |path: &str| (path.to_owned(), String::new());
+    let files = vec![
+        file("outputs/cvl/cv/modern/new/substyle.toml"),
+        file("outputs/cvl/cv/modern/new/en/ch/content.toml"),
+        file("outputs/cvl/cv/modern/new/en/ch/typst/cv.typ"),
+        file("outputs/cvl/cv/modern/new/en/ch/strings.toml"),
+        file("outputs/cvl/cv/modern/src/en/ch/strings.toml"),
+    ];
+    assert_eq!(
+        committed_leaf_files(&files),
+        [
+            "outputs/cvl/cv/modern/new/en/ch/typst/cv.typ",
+            "outputs/cvl/cv/modern/new/en/ch/strings.toml",
+        ]
+    );
+}
+
 /// Only the listed overrides are committed leaf files, and each really differs from the generated text.
 /// (`content/` holds a style's wording, not leaves; it has no `substyle.toml`.)
 #[test]
@@ -175,17 +213,7 @@ fn committed_leaf_files_are_only_the_listed_overrides() {
     let root = Path::new(ccvs::STYLES_ROOT);
     let mut files = Vec::new();
     walk(root, &root.join("outputs"), &mut files);
-    let has_substyle_file = |path: &str| {
-        let dir = path.rsplitn(4, '/').last().unwrap_or_default();
-        files
-            .iter()
-            .any(|(p, _)| *p == format!("{dir}/substyle.toml"))
-    };
-    let committed: Vec<&str> = files
-        .iter()
-        .map(|(path, _)| path.as_str())
-        .filter(|path| is_leaf_file(path) && has_substyle_file(path))
-        .collect();
+    let committed = committed_leaf_files(&files);
     let unlisted: Vec<_> = committed
         .iter()
         .filter(|path| !OVERRIDES.contains(path))
