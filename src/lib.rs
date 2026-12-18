@@ -203,6 +203,209 @@ mod tests {
         assert!(checked >= 17, "only {checked} designed substyles found");
     }
 
+    /// The Harvard entries are data: each locale's `wording.toml` holds the pages that
+    /// `src/entries.typ` renders, and the page shapes of `contract.toml` hold for them.
+    mod harvard_entries {
+        use super::super::*;
+        use std::collections::HashMap;
+
+        const LOCALES: [&str; 2] = ["de", "en"];
+
+        fn table(path: &str) -> toml::Table {
+            toml::from_str(file(path).unwrap_or_else(|| panic!("{path} is not embedded")))
+                .unwrap_or_else(|e| panic!("{path}: {e}"))
+        }
+
+        fn pages(locale: &str) -> Vec<toml::Value> {
+            let wording = table(&format!(
+                "outputs/cvl/cv/harvard/content/{locale}/ch/wording.toml"
+            ));
+            wording["cv"]["pages"]
+                .as_array()
+                .unwrap_or_else(|| panic!("{locale}: no cv.pages"))
+                .clone()
+        }
+
+        fn items(page: &toml::Value) -> Vec<&toml::Table> {
+            page["blocks"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|b| b["items"].as_array().unwrap())
+                .map(|i| i.as_table().unwrap())
+                .collect()
+        }
+
+        fn entries<'a>(page: &'a toml::Value, kind: &str) -> Vec<&'a toml::Table> {
+            items(page)
+                .into_iter()
+                .filter(|i| i["kind"].as_str() == Some("entry") && i["type"].as_str() == Some(kind))
+                .collect()
+        }
+
+        fn ids(page: &toml::Value, kind: &str) -> Vec<String> {
+            entries(page, kind)
+                .iter()
+                .map(|e| e["id"].as_str().unwrap().to_owned())
+                .collect()
+        }
+
+        #[test]
+        fn pages_are_numbered_one_to_four() {
+            for locale in LOCALES {
+                let numbers: Vec<i64> = pages(locale)
+                    .iter()
+                    .map(|p| p["number"].as_integer().unwrap())
+                    .collect();
+                assert_eq!(numbers, [1, 2, 3, 4], "{locale}");
+            }
+        }
+
+        #[test]
+        fn page_shapes_match_the_harvard_contract() {
+            let contract = table("outputs/cvl/cv/harvard/contract.toml");
+            let layout = &contract["layout_contract"];
+            for locale in LOCALES {
+                let pages = pages(locale);
+                let page_one = entries(&pages[0], "station").len();
+                let bounds = &layout["page_1"]["entries"];
+                let (min, max) = (
+                    usize::try_from(bounds["minimum"].as_integer().unwrap()).unwrap(),
+                    usize::try_from(bounds["maximum"].as_integer().unwrap()).unwrap(),
+                );
+                assert!(
+                    (min..=max).contains(&page_one),
+                    "{locale}: page 1 has {page_one}"
+                );
+                for (index, kind, key) in [(1, "station", "page_2"), (2, "project", "page_3")] {
+                    let found = entries(&pages[index], kind);
+                    assert_eq!(
+                        i64::try_from(found.len()).unwrap(),
+                        layout[key]["entries"].as_integer().unwrap(),
+                        "{locale}: {key} entries"
+                    );
+                    for entry in found {
+                        assert_eq!(
+                            i64::try_from(entry["bullets"].as_array().unwrap().len()).unwrap(),
+                            layout[key]["bullets_per_entry"].as_integer().unwrap(),
+                            "{locale}: {}",
+                            entry["id"]
+                        );
+                    }
+                }
+                let competencies = entries(&pages[3], "competency");
+                let groups = &layout["page_4"];
+                assert_eq!(
+                    i64::try_from(competencies.len()).unwrap(),
+                    groups["groups"].as_integer().unwrap()
+                        * groups["entries_per_group"].as_integer().unwrap(),
+                    "{locale}: page 4 entries"
+                );
+                for entry in competencies {
+                    assert_eq!(
+                        i64::try_from(entry["bullets"].as_array().unwrap().len()).unwrap(),
+                        groups["bullets_per_entry"].as_integer().unwrap(),
+                        "{locale}: {}",
+                        entry["id"]
+                    );
+                }
+            }
+        }
+
+        #[test]
+        fn every_entry_has_one_owner_and_the_locales_agree() {
+            let mut seen: HashMap<&str, Vec<Vec<String>>> = HashMap::new();
+            for locale in LOCALES {
+                let pages = pages(locale);
+                let mut owners = HashMap::new();
+                for (number, page) in pages.iter().enumerate() {
+                    for entry in items(page)
+                        .into_iter()
+                        .filter(|i| i["kind"].as_str() == Some("entry"))
+                    {
+                        let id = entry["id"].as_str().unwrap();
+                        assert!(
+                            owners.insert(id.to_owned(), number + 1).is_none(),
+                            "{locale}: entry {id} appears twice"
+                        );
+                    }
+                }
+                for kind in ["station", "project", "competency"] {
+                    let per_page: Vec<Vec<String>> = pages.iter().map(|p| ids(p, kind)).collect();
+                    seen.entry(kind).or_default().push(per_page.concat());
+                }
+            }
+            for (kind, lists) in seen {
+                assert_eq!(
+                    lists[0], lists[1],
+                    "{kind}: the locales differ in ids or order"
+                );
+            }
+        }
+
+        #[test]
+        fn wording_is_markup_without_code_and_every_heading_key_has_a_string() {
+            for locale in LOCALES {
+                let strings = table(&format!(
+                    "outputs/cvl/cv/harvard/d-plus/{locale}/ch/strings.toml"
+                ));
+                for page in pages(locale) {
+                    if let Some(key) = page.get("superheading").and_then(toml::Value::as_str) {
+                        assert!(strings.contains_key(key), "{locale}: no string {key}");
+                    }
+                    for item in items(&page) {
+                        let mut texts: Vec<&str> = Vec::new();
+                        match item["kind"].as_str().unwrap() {
+                            "heading" => {
+                                let key = item["key"].as_str().unwrap();
+                                assert!(strings.contains_key(key), "{locale}: no string {key}");
+                                assert!(
+                                    ["compact", "spacious"]
+                                        .contains(&item["style"].as_str().unwrap())
+                                );
+                            }
+                            "line" => texts.push(item["text"].as_str().unwrap()),
+                            "entry" => {
+                                texts.push(item["heading"].as_str().unwrap());
+                                texts.extend(item.get("subheading").and_then(toml::Value::as_str));
+                                texts.extend(
+                                    item["bullets"]
+                                        .as_array()
+                                        .unwrap()
+                                        .iter()
+                                        .filter_map(toml::Value::as_str),
+                                );
+                                assert_ne!(item["bullets"].as_array().unwrap().len(), 0);
+                            }
+                            other => panic!("{locale}: unknown item kind {other}"),
+                        }
+                        for text in texts {
+                            assert_ne!(text.trim(), "");
+                            assert!(!text.contains('#'), "{locale}: code in {text}");
+                            assert_eq!(
+                                text.matches("{{").count(),
+                                text.matches("}}").count(),
+                                "{text}"
+                            );
+                        }
+                    }
+                }
+            }
+        }
+
+        #[test]
+        fn the_entries_files_hold_no_text() {
+            for locale in LOCALES {
+                let source =
+                    file(&format!("outputs/cvl/cv/harvard/src/entries-{locale}.typ")).unwrap();
+                assert!(
+                    !source.contains("#cv-b[") && !source.contains("ccvl-station"),
+                    "entries-{locale}.typ must stay a binding to the wording"
+                );
+            }
+        }
+    }
+
     #[test]
     fn engine_package_files_are_embedded() {
         for path in [

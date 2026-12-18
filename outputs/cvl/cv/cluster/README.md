@@ -27,7 +27,8 @@ bullets and stations. Text is never shortened to fit.
 bash ./cv build-cv en-ch 4 --style cluster --substyle d-plus
 ```
 
-Pages 2–4 come from `../harvard/src/entries-*.typ` through Harvard's
+Pages 2–4 come from the Harvard entries (`../harvard/content/<language>/ch/wording.toml`,
+rendered by `../harvard/src/entries.typ`) through Harvard's
 `render-continuation`, so they change only when Harvard changes. Because those
 entries are candidate source files, the cluster style, like Harvard, is not
 exported as a reusable bundle. The

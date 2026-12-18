@@ -6,3 +6,517 @@
 # verifies instead of you counting. This generic summary is shared with the
 # cluster CV; a real application rewrites it target-specifically.
 summary = """As a physicist specialising in AI, I work at the interface of technology and management: clarifying requirements, coordinating delivery and preparing a basis for decisions. I build AI-native prototypes with Claude Code, Codex, OpenCode and open source technologies, and carry out data and scenario analyses. I engage confidently with stakeholders and technical questions, taking shared responsibility for delivery, deadlines and results. As an EU citizen with a Swiss B permit, I am available immediately for permanent roles or contracts in Switzerland."""
+
+# The pages after the summary (en-ch): page 1 is the chronological opening, pages 2 to 4
+# the continuation. A page renders when the requested page count reaches its number.
+# Entry text is Typst markup without code: {{Name}} marks an employer name, *text* is bold.
+# Entries carry their id and type (station, project, competency) for the CLI's checks.
+
+[[cv.pages]]
+number = 1
+
+[[cv.pages.blocks]]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "compact"
+key = "experience"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "cenvion"
+heading = "Infrastructure Investments & Asset Management: {{CENVION}}"
+subheading = "Associate Intern | Infrastructure Investments · Jan 2026 – Mar 2026 (plus freelance work) · Wollerau (CH)"
+bullets = [
+  "Introduced {{Claude}} for investment reporting; embedded GenAI in the team's analysis and reporting workflows",
+  "Developed RAG-based AI search across project and portfolio data; made internal knowledge searchable",
+  "Built Excel project-finance models; analysed cash flows, returns and financing scenarios",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "swisscom"
+heading = "Cloud Strategy & Transformation: {{Swisscom Financial Services}}"
+subheading = "Executive Assistant & Consultant | B2B & Infrastructure · Jun 2024 – Mar 2025 · Bern + Zurich"
+bullets = [
+  "Presented eight-figure infrastructure investments in SteerCo; discussed options with senior stakeholders",
+  "Supported CHF 10m+ supplier negotiations; identified CHF 100k+ immediate savings potential",
+  "Modelled cloud economics and 2× compute density under DC constraints; selected for the TOM workstream",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "airbus"
+heading = "AI Engineering: {{AIRBUS Defence & Space}}"
+subheading = "Risk & Compliance Analyst | AI/ML Master's Thesis · Jul 2023 – Mar 2024 · Ingolstadt"
+bullets = [
+  "Analysed 20+ years of safety-critical data with ML; produced signals for risk and cost analyses",
+  "Single case: quantified six-figure annual savings potential; triggered eight-figure multi-site investment",
+  "Tailored 0-to-1 AI pilot to three departments’ objectives; secured stakeholder buy-in with business case",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "covendit"
+heading = "M&A & Corporate Finance: {{COVENDIT}}"
+subheading = "Investment Banking Analyst | Working Student · Apr 2022 – Jun 2022 · Frankfurt"
+bullets = [
+  "Supported live buy- and sell-side M&A mandates; built DCF/multiples Excel models, teasers and IMs",
+  "Built AI-assisted longlisting before ChatGPT; automated target screening and cut research time by 80%",
+  "Advised PE clients on targets; won a retainer and received an Associate-level return offer",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "nexgen"
+heading = "Strategy & Technology Consulting: {{NEXGEN Business Consultants}}"
+subheading = "Junior Consultant (Working Student) | Banking Technology & Regulation · Apr 2022 – Jun 2022 · Frankfurt"
+bullets = [
+  "BAIT | MaRisk: Translated rules for T+1 settlement into Tier-1 banking IT cloud migration guidance",
+  "Diagnosed an ETL bottleneck for a client pitch; cut processing time by 99%, from 24 hours to 15 minutes",
+  "Prepared regulatory/IT analysis for thought leadership and pitches; supported business development",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "consulting-venture"
+heading = "Management & Technology Consulting: {{A Softer Space & Corbet Consulting}}"
+subheading = "Head of Business Development | Management Consultant · Jan 2018 – Jun 2023 · CH, DE, IS, UK"
+bullets = [
+  "Scaled trusted-advisor consulting sales to mid-six-figure revenue across four European markets",
+  "Delivered management | IT engagements across leadership | process | cloud | DLT from analysis to delivery",
+  "Managed project P&L end to end: acquisition, proposals, pricing, contracts, budgets, margins and cash flow",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "student-consulting"
+heading = "Student Management & Innovation Consulting"
+subheading = "GREEN Finance Consulting (BDSU) | Enactus | AIESEC · 2016 – 2023 · 2 semesters each · Frankfurt"
+bullets = [
+  "GREEN: Scaled scholarship operations to 10× capacity; developed database system for Roland Berger",
+  "ENACTUS X: Co-built social venture for homeless people; created jobs and generated media coverage",
+  "AIESEC: Coordinated international placements with DAX firms; digitised talent-team workflows via CRM",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "teaching-research-venture"
+heading = "Teaching, Market Research & Entrepreneurship"
+subheading = "Goethe University Frankfurt | multiple employers | self-employed · Frankfurt"
+bullets = [
+  "Elected tutor for three consecutive years & private tutor: applied statistics (SPSS, Python, R) and maths",
+  "Market research: interviewed 50+ CEOs and analysed 1'000+ calls; produced analyses and dashboards",
+  "Built and ran my own side venture for 16 years, spanning technical services, repairs and eCommerce",
+]
+
+[[cv.pages]]
+number = 2
+
+[[cv.pages.blocks]]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "compact"
+key = "education"
+
+[[cv.pages.blocks.items]]
+kind = "line"
+text = "Scholarships: *Studienstiftung (Top 1%) | CDI (Top 4%, fully funded) | Sandvoss (MSc & BSc)*"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "executive-education"
+heading = "Executive Education"
+subheading = "Collège des Ingénieurs (CDI) · Paris – Munich – Turin · 2024 – 2025 · Average grade: A (GPA 4.0)"
+bullets = [
+  "Summer School: Advised {{Schwarz Digits}} as Junior Consultant on the EU AI Act; assessed its implications",
+  "Case studies: Project finance (NPV/ROI), scenario analysis and capital allocation under uncertainty",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "physics-degrees"
+heading = "M.Sc. & B.Sc. Physics"
+subheading = "Goethe University Frankfurt · Graduated 2024 · Grade: 6.0 (CH) | 1.0 (DE) | GPA 4.0"
+bullets = [
+  "Focus: AI/ML (1.0) | high-tech IP (1.15) | electronics (1.3) | biophysics (1.3) | chemistry (1.0)",
+  "Research: Near-infrared spectroscopy | terahertz imaging | accelerator physics (LINAC)",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "psychology-degree"
+heading = "B.Sc. Psychology"
+subheading = "Goethe University Frankfurt · Graduated 2017 · Grade: 5.6 (CH) | 1.6 (DE) | GPA 3.7"
+bullets = [
+  "Focus: AI/ML & neuroscience | AR/VR training | clinical/organisational psychology (1.0)",
+  "Research at {{FIAS}} (9 mos.): Modelled stereovision and neural tuning with ML; quantified empathy",
+]
+
+[[cv.pages.blocks.items]]
+kind = "line"
+text = "Matura (Abitur): *6.0 (CH) | 1.0 (DE) · Top of graduating class · Maths Olympiad · Student Academy*"
+
+[[cv.pages.blocks]]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "compact"
+key = "professional_development"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "certificates"
+heading = "Certifications & Training"
+subheading = "Finance | Data Analytics | GenAI | Leadership"
+bullets = [
+  "CFI certification programmes (ongoing): BIDA | CBCA | CMSA | FMVA; training: Excel (VBA) | BI (Tableau)",
+  "Additional training: GenAI | automation | public speaking | negotiation | leadership | communication",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "consulting-finance-networks"
+heading = "Consulting & Finance Networks"
+subheading = "Market proximity through regular exchange with practitioners and experienced sparring partners"
+bullets = [
+  "At university: Bain Spark | BCG Emeralds | WFI Consulting Cup; BDSU & Studienstiftung alumnus",
+  "SECA Young Member; connected with practitioners across Swiss PE, VC and Corporate Development",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "technology-communities"
+heading = "Tech Communities & Conferences"
+subheading = "Close to emerging technologies, tools and practical applications"
+bullets = [
+  "Co-organised Swiss Python Summit & Web Zurich (2025); AV operations and speaker coordination",
+  "Digitale Gesellschaft | LUG | digitalswitzerland | Impact Hub; focus: GenAI & digital sovereignty",
+]
+
+[[cv.pages.blocks]]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "compact"
+key = "engagement"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "crisis-support"
+heading = "Harm Reduction & Crisis Support"
+subheading = "First aid | psychosocial de-escalation"
+subheading_fill = [25, 35]
+bullets = [
+  "Intervened in life-threatening situations multiple times; provided first aid and ensured EMS handover",
+  "De-escalated acute psychosocial crises; stabilised, oriented and referred people to specialist support",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "mentoring"
+heading = "Counselling, Mentoring & Student Representation"
+subheading = "Online youth counselling | cross-disciplinary knowledge transfer"
+bullets = [
+  "One of few male Kids Hotline counsellors; supported youth on identity, body image & self-doubt",
+  "Co-developed psychology mentoring across cohorts; supported Physics Student Council & Night of Science",
+]
+
+[[cv.pages.blocks]]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "compact"
+key = "personal"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "family-responsibility"
+heading = "Educational Mobility & Family Responsibility"
+subheading = "First-generation academic | education | entrepreneurship | care coordination"
+bullets = [
+  "Supported siblings personally & financially: top-grade Abitur (1.0) | medical studies | company launch",
+  "Took family care leave in 2025; coordinated care, financing & long-term support for my mother",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "station"
+id = "open-source-community"
+heading = "Intercultural Community & Open-Source Software"
+subheading = "Shared living | international FOSS collaboration"
+bullets = [
+  "Lived with 20+ people from 10+ countries; actively fostered intercultural exchange through shared living",
+  "Published 50+ open-source projects; contributed to other projects, most recently oo7 (cybersecurity)",
+]
+
+[[cv.pages]]
+number = 3
+superheading = "projects"
+
+[[cv.pages.blocks]]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "spacious"
+key = "projects_ongoing"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "product-innovation"
+heading = "Product Innovation & Engineering"
+subheading = "Product releases 2026: local-first AI | remote development | systems UX"
+bullets = [
+  "cfetch: local-first AI memory (RAG) | up to 93.4% less wasted context | >15% token-saving potential",
+  "cterm: remote-first coding terminal | dotkeeper: P2P code sync | cbar: cross-machine 2D app launcher",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "declarative-systems-platform"
+heading = "Declarative Systems Platform"
+subheading = "Product releases 2026: 50+ reusable components for NixOS, Arch & GCP"
+bullets = [
+  "Unified hosts, storage, networks, desktops & apps across NixOS and Arch in one reproducible platform",
+  "Deployed NixOS, k3s, Argo CD & OpenTofu on GCP & bare metal | signed updates | health checks | rollback",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "content-innovation"
+heading = "Content Innovation & AI-Enabled Media"
+subheading = "New formats: 4K multi-camera video, GenAI & resilient audio · since 2025"
+bullets = [
+  "Produced 4K multi-camera video for Swiss Python Summit, Winter Congress & CoSin (Chaos Singularity)",
+  "Ran GPU-hosted ComfyUI for GenAI media | caudio: audio routing across 3 hosts with failover & recovery",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "careervector-jobcache"
+heading = "CareerVector & JobCache"
+subheading = "AI-native career platform & job-data pipeline · live since 2025"
+bullets = [
+  "CareerVector: AI-native career platform across collaborative web, desktop & terminal workflows with Typst",
+  "JobCache: built 91 Rust adapters for continuous, distributed ingestion & deduplication of CH/EU job ads",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "private-ai-cloud"
+heading = "Private AI & Cloud Platform"
+subheading = "Digitally sovereign production platform for 10+ users · since 2024"
+bullets = [
+  "Operated 30+ private services and 100+ TB with SSO, monitoring, automated backups & disaster recovery",
+  "Ran local LLMs & AI agents in production on shared GPU infrastructure | >90% lower cost than public cloud",
+]
+
+[[cv.pages.blocks]]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "spacious"
+key = "projects_delivered"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "management-buy-in"
+heading = "Management Buy-In: Deal Origination & Due Diligence"
+subheading = "Indian IT outsourcer · independent MBI through the purchase decision · 2022"
+bullets = [
+  "Identified an Indian IT outsourcing target for an MBI and independently conducted end-to-end due diligence",
+  "Built the acquisition thesis; assessed strategic fit, opportunities & risks through the final go/no-go decision",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "solar-recovery"
+heading = "Solar SME: Incident Recovery & Cloud Migration"
+subheading = "Business-critical systems for sales & field service · 2022"
+bullets = [
+  "Restored the core system on day one and kept sales & field service operational until full replacement",
+  "Tested cloud migration options against operating needs; prevented six-to-seven-figure misinvestment",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "leadership-digital-pivot"
+heading = "Leadership Advisory: Digital Pivot"
+subheading = "Frankfurt-based leadership brand · hybrid delivery & new sales channels · 2022"
+bullets = [
+  "Redesigned Performance Leadership offering for scalable hybrid delivery and built on-demand infrastructure",
+  "Aligned funnel to customer pain points; diversified revenue and placed courses with Haufe Akademie",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "crypto-infrastructure"
+heading = "Crypto Infrastructure: Business Case & Operations"
+subheading = "Mining pilots from business case to stable operations · multiple clients · 2021"
+bullets = [
+  "Sized and costed pilot and operating model; sourced hardware and actively managed operating risks",
+  "Delivered monitored, stable mining operation on schedule; optimised hash rate via custom firmware",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "project"
+id = "it-services-ecommerce"
+heading = "IT Services & Automated eCommerce"
+subheading = "Independent business · exited at 80% of book value · 2009 – 2025"
+bullets = [
+  "Built and ran a hardware business for SME & B2C clients: sales | custom builds | diagnostics | repairs",
+  "Automated listings, inventory, tracking and logistics for five-figure eBay operation through own mini-ERP",
+]
+
+# Page 4 is a machine-retrieval layer: its noun-based entries may include
+# adjacent and independently developed knowledge, but never imply employment,
+# ownership or results. Use literal ASCII pipes with spaces between list items,
+# keep canonical phrases intact, and target 92-98% width without wrapping.
+# Layout contract: 3 pillars x 3 subheadings x 3 rows. Never rebalance the counts.
+[[cv.pages]]
+number = 4
+superheading = "capabilities"
+
+[[cv.pages.blocks]]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "spacious"
+key = "pillar_ai"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "competency"
+id = "ai-products-tooling"
+heading = "AI Products, Tooling & Model Ecosystems"
+bullets = [
+  "US AI Tooling: Anthropic Claude Code | Claude Desktop | OpenAI Codex | Codex App | ChatGPT Desktop",
+  "Open Source AI Tooling: OpenCode | Ollama | vLLM | llama.cpp | Open WebUI | Hugging Face | Langfuse",
+  "Models: GPT | Claude | Gemini | GLM | DeepSeek | Qwen | Kimi | MiniMax | MiMo | Llama | Mistral | Gemma",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "competency"
+id = "applied-ai-data"
+heading = "AI Engineering, Agents & Data Science"
+bullets = [
+  "LLM Engineering: Large Language Models (LLMs) | RAG | Embeddings | Vector Search | Evaluations",
+  "Agentic Systems: AI Agents | Multi-Agent Systems | Model Context Protocol (MCP) | Agent SDKs | Tool Use",
+  "Data Science & ML: Statistics | Machine Learning | Time Series | Predictive Modelling | Experiments | R",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "competency"
+id = "software-infrastructure"
+heading = "Software Engineering, Web & Platforms"
+bullets = [
+  "Engineering: Python | Rust | Go | Java | TypeScript | JavaScript | Bash | SQL | Git | CI/CD | Testing",
+  "Web & Publishing: Svelte | Astro | HTML | CSS | REST | GraphQL | WebSockets | Markdown | Typst",
+  "Cloud & Data Platforms: PostgreSQL | Data Pipelines | Linux | Nix/NixOS | Kubernetes | GitOps | OpenTofu",
+]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "spacious"
+key = "pillar_strategy"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "competency"
+id = "innovation-management"
+heading = "Innovation Management & Emerging Technologies"
+bullets = [
+  "Innovation Management: Innovation Pipeline | Stage-Gate | Incremental Innovation | Disruptive Innovation",
+  "Technology Scouting: Emerging Technologies | Trend Analysis | Horizon Scanning | Technology Assessment",
+  "Product Innovation: Product Discovery | Prototyping | Proof of Concept (PoC) | MVP | Market Validation",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "competency"
+id = "strategy"
+heading = "Corporate, Growth & Technology Strategy"
+bullets = [
+  "Corporate Strategy: Strategic Planning | Scenario Planning | Competitive Analysis | Decision Support",
+  "Growth Strategy: Business Development | Market Entry | Go-to-Market | Partnerships | Pricing | B2B",
+  "Technology Strategy: AI Strategy | Roadmaps | Business Cases | Enterprise Architecture | TCO | FinOps",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "competency"
+id = "transformation-governance"
+heading = "Transformation, Operating Models & Governance"
+bullets = [
+  "Operating Models: Target Operating Model (TOM) | Organisational Design | Decision Rights | Role Design",
+  "Change & Value Creation: AI Adoption | Change Management | Benefits Realisation | Cost Transformation",
+  "AI Governance: EU AI Act | Responsible AI | Model Risk | DORA | Operational Resilience | GDPR",
+]
+
+[[cv.pages.blocks.items]]
+kind = "heading"
+style = "spacious"
+key = "pillar_finance"
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "competency"
+id = "finance-ma"
+heading = "Finance Transformation, Corporate Finance & M&A"
+bullets = [
+  "CFO Agenda: Finance Platform | Finance Data Architecture | Planning & Forecasting | AI-enabled Finance",
+  "Corporate Finance: Financial Modelling | Valuation | DCF | Multiples | Project Finance | NPV | IRR | DSCR",
+  "M&A: Target Screening | Financial Due Diligence | Synergy Assessment | Post-Merger Integration (PMI)",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "competency"
+id = "private-markets"
+heading = "Private Markets & Investment Management"
+bullets = [
+  "Private Markets: Private Equity | Private Credit | Infrastructure Investments | Real Estate | Secondaries",
+  "Investment Strategies: Buyouts | Growth Equity | Direct Lending | Distressed Debt | Special Situations",
+  "CIO Office: Investment Strategy | Multi-Asset | Portfolio Construction | Strategic Asset Allocation (SAA)",
+]
+
+[[cv.pages.blocks.items]]
+kind = "entry"
+type = "competency"
+id = "trading-risk"
+heading = "Trading, Quantitative Finance & Risk"
+bullets = [
+  "Energy & Commodity Markets: Power Trading | Day-Ahead | Intraday | Gas/LNG | Metals | Carbon | Freight",
+  "Systematic Trading: Alpha Signals | Backtesting | Trade Execution | Futures | Swaps | Options | Hedging",
+  "Quantitative Risk: PnL | Value at Risk (VaR) | Stress Testing | Monte Carlo | Option Pricing | Volatility",
+]

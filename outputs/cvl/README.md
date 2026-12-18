@@ -24,7 +24,7 @@ outputs/cvl/
 │   ├── harvard/
 │   │   ├── style.toml, contract.toml, scaffold.toml
 │   │   ├── content/{de,en}/ch/wording.toml
-│   │   ├── src/                         # Harvard's internal arrangement
+│   │   ├── src/                         # Harvard's renderers (entries.typ renders the wording's pages)
 │   │   ├── d-plus/{de,en}/ch/<leaf>     # default
 │   │   ├── standard/{de,en}/ch/<leaf>
 │   │   ├── compact/{de,en}/ch/<leaf>

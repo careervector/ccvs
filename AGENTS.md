@@ -13,7 +13,8 @@ That covers, among others:
 
 - `outputs/**/content.toml` and `outputs/**/content/**/wording.toml` (name,
   career, permit, contact details);
-- `outputs/cvl/cv/harvard/src/entries-*.typ` and `outputs/cvl/cv/cluster/drafts/`;
+- the Harvard entries (`[[cv.pages]]` in `outputs/cvl/cv/harvard/content/*/ch/wording.toml`, rendered by
+  `src/entries.typ`) and `outputs/cvl/cv/cluster/drafts/`;
 - the rendered PDF and PNG showcases under `pdf/` and `preview/`.
 
 Do **not**:
