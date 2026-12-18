@@ -46,6 +46,16 @@ impl Vars {
     }
 }
 
+/// Whether `name` is made only of the characters a directory name of ours has: it ends up inside a Typst
+/// string, so nothing that could end the string or climb out of the directory is allowed.
+fn is_plain(name: &str, hyphen_and_digits: bool) -> bool {
+    !name.is_empty()
+        && name.bytes().all(|byte| {
+            byte.is_ascii_lowercase()
+                || (hyphen_and_digits && (byte.is_ascii_digit() || byte == b'-'))
+        })
+}
+
 /// The text of `template` with every `{{name}}` replaced.
 fn fill(template: &str, vars: &Vars, path: &str) -> Result<String, String> {
     let mut out = String::with_capacity(template.len());
@@ -103,7 +113,8 @@ fn wrap_line(line: &str) -> String {
 ///
 /// # Errors
 ///
-/// A template that names a placeholder this module does not know, or leaves one open.
+/// A template that names a placeholder this module does not know, or leaves one open; a document, style,
+/// substyle, language or country name with a character outside `[a-z0-9-]` (`[a-z]` for the locale).
 pub fn generate(sources: &[(&str, &str)]) -> Result<Vec<(String, String)>, String> {
     let texts: BTreeMap<&str, &str> = sources.iter().copied().collect();
     let mut out: Vec<(String, String)> = Vec::new();
@@ -113,6 +124,11 @@ pub fn generate(sources: &[(&str, &str)]) -> Result<Vec<(String, String)>, Strin
         let ["outputs", "cvl", document, style, "leaf.typ.tmpl"] = parts[..] else {
             continue;
         };
+        for (what, name) in [("document", document), ("style", style)] {
+            if !is_plain(name, true) {
+                return Err(format!("{path}: the {what} name {name:?} is not [a-z0-9-]"));
+            }
+        }
         let style_dir = format!("outputs/cvl/{document}/{style}");
         let layout_template = texts
             .get(format!("{style_dir}/layout.toml.tmpl").as_str())
@@ -137,7 +153,17 @@ pub fn generate(sources: &[(&str, &str)]) -> Result<Vec<(String, String)>, Strin
             let Some((language, country)) = locale.split_once('/') else {
                 continue;
             };
+            for (what, name) in [("language", language), ("country", country)] {
+                if !is_plain(name, false) {
+                    return Err(format!("{shared}: the {what} {name:?} is not [a-z]"));
+                }
+            }
             for substyle in &substyles {
+                if !is_plain(substyle, true) {
+                    return Err(format!(
+                        "{style_dir}/{substyle}: the substyle name is not [a-z0-9-]"
+                    ));
+                }
                 let substyle_dir = format!("{style_dir}/{substyle}");
                 let dir = format!("{substyle_dir}/{language}/{country}");
                 if !texts.contains_key(format!("{dir}/content.toml").as_str()) {
@@ -266,6 +292,27 @@ mod tests {
         let mut files = sources(&[]);
         files.retain(|(p, _)| !p.ends_with("leaf.typ.tmpl"));
         assert_eq!(generate(&files).unwrap(), []);
+    }
+
+    #[test]
+    fn names_that_could_leave_a_typst_string_are_refused() {
+        for bad in [
+            "outputs/cvl/cv/modern/a\"b/substyle.toml",
+            "outputs/cvl/cv/modern/A/substyle.toml",
+            "outputs/cvl/cv/modern/a_b/substyle.toml",
+        ] {
+            let files = sources(&[(bad, "")]);
+            let error = generate(&files).unwrap_err();
+            assert!(error.contains("substyle name"), "{bad}: {error}");
+        }
+        let mut files = sources(&[]);
+        files.push(("outputs/cvl/cv/modern/shared/e\"n/ch/strings.toml", ""));
+        assert!(generate(&files).unwrap_err().contains("language"));
+        let mut files = sources(&[]);
+        files.push(("outputs/cvl/cv/mod\"ern/leaf.typ.tmpl", TEMPLATE));
+        assert!(generate(&files).unwrap_err().contains("style name"));
+        // The names in use are fine.
+        assert!(generate(&sources(&[])).is_ok());
     }
 
     #[test]
