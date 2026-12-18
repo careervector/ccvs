@@ -56,19 +56,27 @@ Each <leaf> is what git keeps of it plus what the crate generates:
 ```text
 ├── content.toml                         # wording reference, metadata, exceptions (in git)
 ├── strings.toml                         # generated: the style's shared/<language>/<country>/strings.toml
-├── layout.toml                          # generated: the locale's text settings (in git only where a substyle differs)
+├── layout.toml                          # generated: the locale's text settings
 ├── typst/{cv|cl}.typ                     # generated: engine entry point with input defaults
 ├── pdf/{cv-N|cl}.pdf                     # checked-in outputs
 └── preview/*.png                        # actual rendered pages
 ```
 
-The generated files are not committed. `src/leaves.rs` makes them from the substyle's path and the
-style's shared parts (`<style>/shared/<language>/<country>/strings.toml`): `build.rs` embeds them
-next to the other text files, so `ccvs::file` returns them, and `ccvs::generate_leaves` makes them
-for any file list (the showcase renderer uses it). A file that is committed in a leaf directory
-wins over the generated one; keep one only where a substyle really differs (Cluster D+ and
-timeline carry their own `layout.toml`). `tests/leaves.sha256` holds the sha256 of every generated
-file; a generator change that alters a leaf fails `cargo test` until the manifest is blessed
+The generated files are not committed. `src/leaves.rs` fills the style's own template files:
+
+| File | Makes |
+| --- | --- |
+| `<style>/leaf.typ.tmpl` | `typst/<document>.typ` of every leaf (named placeholders such as `{{dir}}`, `{{substyle}}`, `{{language}}`) |
+| `<style>/shared/<language>/<country>/strings.toml` | `strings.toml` of every leaf in that locale |
+| `<style>/layout.toml.tmpl`, else `layout.toml.tmpl` in this directory | `layout.toml` of every leaf |
+| `<style>/<substyle>/layout.add.toml` | optional: appended to that substyle's `layout.toml` (Cluster D+ and timeline: the entry spacing) |
+
+`build.rs` embeds the result next to the other text files, so `ccvs::file` returns it, and
+`ccvs::generate_leaves` makes it for any file list (the showcase renderer uses it). A style that has
+substyles must have its `leaf.typ.tmpl` (a test fails otherwise). A committed file in a leaf
+directory wins over the generated one; the allowlist `OVERRIDES` in `tests/leaves.rs` names those
+(none today). `tests/leaves.sha256` holds the sha256 of every generated file; a change to a template or
+the generator that alters a leaf fails `cargo test` until the manifest is blessed
 (`CCVS_BLESS_LEAVES=1 cargo test --test leaves`) and committed with it.
 
 There is no universal `src/`, column layout, font, shape or paragraph model.

@@ -131,61 +131,85 @@ fn no_committed_file_repeats_a_generated_leaf() {
     );
 }
 
-/// A committed leaf file wins over the generator, and must really differ from it.
+/// The leaf files that are committed on purpose because a substyle really differs from what the templates make.
+/// A committed leaf file wins over the generated one, so each entry must differ from it; a change to a
+/// substyle's layout is better made as its `layout.add.toml`, which is appended to the generated text.
+const OVERRIDES: &[&str] = &[];
+
+/// `outputs/cvl/<document>/<style>/<substyle>/<language>/<country>/(typst/<document>.typ|strings.toml|layout.toml)`
+fn is_leaf_file(path: &str) -> bool {
+    let parts: Vec<&str> = path.split('/').collect();
+    parts.get(4).copied() != Some("shared")
+        && (matches!(
+            parts[..],
+            [
+                "outputs",
+                "cvl",
+                "cv" | "cl",
+                _,
+                _,
+                _,
+                _,
+                "layout.toml" | "strings.toml"
+            ]
+        ) || matches!(
+            parts[..],
+            [
+                "outputs",
+                "cvl",
+                "cv" | "cl",
+                _,
+                _,
+                _,
+                _,
+                "typst",
+                "cv.typ" | "cl.typ"
+            ]
+        ))
+}
+
+/// Only the listed overrides are committed leaf files, and each really differs from the generated text.
+/// (`content/` holds a style's wording, not leaves; it has no `substyle.toml`.)
 #[test]
-fn committed_leaf_files_differ_from_the_generator() {
+fn committed_leaf_files_are_only_the_listed_overrides() {
     let root = Path::new(ccvs::STYLES_ROOT);
-    let named = manifest(root);
     let mut files = Vec::new();
     walk(root, &root.join("outputs"), &mut files);
-    // Without any leaf file, what would the generator make for each of the committed ones?
-    let leaf_file = |path: &str| {
-        let parts: Vec<&str> = path.split('/').collect();
-        let substyle = parts.get(4).copied();
-        substyle != Some("shared")
-            && (matches!(
-                parts[..],
-                [
-                    "outputs",
-                    "cvl",
-                    "cv" | "cl",
-                    _,
-                    _,
-                    _,
-                    _,
-                    "layout.toml" | "strings.toml"
-                ]
-            ) || matches!(
-                parts[..],
-                [
-                    "outputs",
-                    "cvl",
-                    "cv" | "cl",
-                    _,
-                    _,
-                    _,
-                    _,
-                    "typst",
-                    "cv.typ" | "cl.typ"
-                ]
-            ))
+    let has_substyle_file = |path: &str| {
+        let dir = path.rsplitn(4, '/').last().unwrap_or_default();
+        files
+            .iter()
+            .any(|(p, _)| *p == format!("{dir}/substyle.toml"))
     };
+    let committed: Vec<&str> = files
+        .iter()
+        .map(|(path, _)| path.as_str())
+        .filter(|path| is_leaf_file(path) && has_substyle_file(path))
+        .collect();
+    let unlisted: Vec<_> = committed
+        .iter()
+        .filter(|path| !OVERRIDES.contains(path))
+        .collect();
+    assert!(
+        unlisted.is_empty(),
+        "committed leaf files that are not listed overrides: {unlisted:?}"
+    );
     let sources: Vec<(&str, &str)> = files
         .iter()
-        .filter(|(path, _)| !leaf_file(path))
+        .filter(|(path, _)| !OVERRIDES.contains(&path.as_str()))
         .map(|(path, text)| (path.as_str(), text.as_str()))
         .collect();
     let would: BTreeMap<String, String> = ccvs::generate_leaves(&sources)
         .unwrap()
         .into_iter()
         .collect();
-    for (path, text) in &files {
-        if leaf_file(path)
-            && !named.contains_key(path)
-            && let Some(same) = would.get(path)
-        {
-            assert_ne!(same, text, "{path} repeats what the generator makes");
-        }
+    for listed in OVERRIDES {
+        let text = &files.iter().find(|(p, _)| p == listed).unwrap().1;
+        assert_ne!(
+            would.get(*listed),
+            Some(text),
+            "{listed} repeats what the generator makes"
+        );
     }
 }
 
