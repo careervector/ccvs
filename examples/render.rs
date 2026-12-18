@@ -157,7 +157,7 @@ fn generated_leaves(repo: &Path) -> Result<BTreeMap<String, String>> {
                 walk(root, &path, out)?;
             } else if matches!(
                 path.extension().and_then(|e| e.to_str()),
-                Some("toml" | "typ" | "md" | "json" | "txt")
+                Some("toml" | "typ" | "md" | "json" | "txt" | "tmpl")
             ) {
                 let rel = path
                     .strip_prefix(root)?
@@ -174,7 +174,10 @@ fn generated_leaves(repo: &Path) -> Result<BTreeMap<String, String>> {
         .iter()
         .map(|(path, text)| (path.as_str(), text.as_str()))
         .collect();
-    Ok(ccvs::generate_leaves(&sources).into_iter().collect())
+    Ok(ccvs::generate_leaves(&sources)
+        .map_err(anyhow::Error::msg)?
+        .into_iter()
+        .collect())
 }
 
 fn leaves(repo: &Path, generated: &BTreeMap<String, String>) -> Result<Vec<Leaf>> {

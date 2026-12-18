@@ -10,11 +10,11 @@ repository = "https://git.corbet.ch/careervector/ccvs"
 keywords = ["cv", "typst", "styles", "templates"]
 categories = ["template-engine"]
 build = "build.rs"
-# Only the text files (toml, typ, md, json, txt) ship: the build embeds them. Showcase PDF/PNG renders and the
+# Only the text files (toml, typ, md, json, txt, tmpl) ship: the build embeds them. Showcase PDF/PNG renders and the
 # fonts stay in the repository (fonts come from ctyp `document-fonts`).
 # The owner's real CV records (content.toml, wording.toml, entries, drafts) ship ON PURPOSE: they are the
 # marketing showcase. Never narrow this list to exclude them; see AGENTS.md.
-include = ["/src", "/build.rs", "/outputs/**/*.toml", "/outputs/**/*.typ", "/outputs/**/*.md", "/outputs/**/*.json", "/outputs/**/*.txt", "/.agent/typst/**/*.typ", "/.agent/typst/**/*.toml", "/.agent/typst/**/*.md", "/.agent/typst/**/*.json", "/.agent/typst/**/*.txt", "/README.md", "/LICENSE.md", "/LICENSES"]
+include = ["/src", "/build.rs", "/outputs/**/*.toml", "/outputs/**/*.typ", "/outputs/**/*.md", "/outputs/**/*.json", "/outputs/**/*.txt", "/outputs/**/*.tmpl", "/.agent/typst/**/*.typ", "/.agent/typst/**/*.toml", "/.agent/typst/**/*.md", "/.agent/typst/**/*.json", "/.agent/typst/**/*.txt", "/README.md", "/LICENSE.md", "/LICENSES"]
 
 [dependencies]
 anyhow = "1.0"

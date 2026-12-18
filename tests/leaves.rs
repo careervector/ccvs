@@ -20,7 +20,7 @@ fn walk(root: &Path, dir: &Path, out: &mut Vec<(String, String)>) {
             walk(root, &path, out);
         } else if matches!(
             path.extension().and_then(|e| e.to_str()),
-            Some("toml" | "typ" | "md" | "json" | "txt")
+            Some("toml" | "typ" | "md" | "json" | "txt" | "tmpl")
         ) {
             let rel = path.strip_prefix(root).unwrap();
             out.push((
@@ -61,7 +61,10 @@ fn generated(root: &Path, named: &BTreeMap<String, String>) -> BTreeMap<String, 
         .filter(|(path, _)| !named.contains_key(path))
         .map(|(path, text)| (path.as_str(), text.as_str()))
         .collect();
-    ccvs::generate_leaves(&sources).into_iter().collect()
+    ccvs::generate_leaves(&sources)
+        .unwrap()
+        .into_iter()
+        .collect()
 }
 
 #[test]
@@ -172,7 +175,10 @@ fn committed_leaf_files_differ_from_the_generator() {
         .filter(|(path, _)| !leaf_file(path))
         .map(|(path, text)| (path.as_str(), text.as_str()))
         .collect();
-    let would: BTreeMap<String, String> = ccvs::generate_leaves(&sources).into_iter().collect();
+    let would: BTreeMap<String, String> = ccvs::generate_leaves(&sources)
+        .unwrap()
+        .into_iter()
+        .collect();
     for (path, text) in &files {
         if leaf_file(path)
             && !named.contains_key(path)

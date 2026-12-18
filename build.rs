@@ -1,4 +1,4 @@
-//! Generates the table of embedded text style files (`.toml`, `.typ`, `.md`, `.json`, `.txt`) and
+//! Generates the table of embedded text style files (`.toml`, `.typ`, `.md`, `.json`, `.txt`, `.tmpl`) and
 //! the leaf files the style generator makes (`src/leaves.rs`). Binary assets (PDF, PNG, fonts)
 //! stay on disk next to the crate; see `STYLES_ROOT`.
 use std::cmp::Ordering;
@@ -25,7 +25,7 @@ fn walk(root: &Path, dir: &Path, out: &mut Vec<String>) {
             walk(root, &path, out);
         } else if matches!(
             path.extension().and_then(|e| e.to_str()),
-            Some("toml" | "typ" | "md" | "json" | "txt")
+            Some("toml" | "typ" | "md" | "json" | "txt" | "tmpl")
         ) {
             out.push(
                 path.strip_prefix(root)
@@ -61,7 +61,7 @@ fn main() {
         .iter()
         .map(|(path, text)| (path.as_str(), text.as_str()))
         .collect();
-    let generated = leaves::generate(&sources);
+    let generated = leaves::generate(&sources).unwrap_or_else(|error| panic!("leaves: {error}"));
 
     let mut entries: Vec<(&str, Entry)> = files
         .iter()
