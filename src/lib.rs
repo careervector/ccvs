@@ -5,6 +5,11 @@
 //! `.agent/typst/`). Text files are embedded in the crate ([`file`]); binary assets
 //! (PDF, PNG, fonts) are not part of the published crate; in a repository checkout they are plain
 //! files under [`STYLES_ROOT`].
+//!
+//! The boilerplate of a leaf directory (`typst/cv.typ`, `typst/cl.typ`, `strings.toml`,
+//! `layout.toml`) is not kept in git: [`generate_leaves`] makes it from the substyle's path and the
+//! style's shared parts, `build.rs` embeds the result, so [`file`] and [`files`] return it like any
+//! other file.
 
 use std::collections::BTreeSet;
 
@@ -12,6 +17,9 @@ use anyhow::{Context, Result};
 
 mod contract;
 pub use contract::validate_contract;
+
+mod leaves;
+pub use leaves::generate as generate_leaves;
 
 mod embedded {
     include!(concat!(env!("OUT_DIR"), "/embedded.rs"));

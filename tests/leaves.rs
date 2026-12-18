@@ -1,0 +1,183 @@
+//! The generated leaves (`src/leaves.rs`) against `tests/leaves.sha256`, the sha256 of every leaf
+//! file the generator makes, taken from the files that used to be committed.
+//!
+//! A change of the generator that changes any leaf fails here. When the change is meant, run
+//! `CCVS_BLESS_LEAVES=1 cargo test --test leaves` and commit the new manifest with the generator.
+
+use std::collections::BTreeMap;
+use std::fmt::Write as _;
+use std::fs;
+use std::path::Path;
+
+use sha2::{Digest, Sha256};
+
+const MANIFEST: &str = "tests/leaves.sha256";
+
+fn walk(root: &Path, dir: &Path, out: &mut Vec<(String, String)>) {
+    for entry in fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.is_dir() {
+            walk(root, &path, out);
+        } else if matches!(
+            path.extension().and_then(|e| e.to_str()),
+            Some("toml" | "typ" | "md" | "json" | "txt")
+        ) {
+            let rel = path.strip_prefix(root).unwrap();
+            out.push((
+                rel.to_string_lossy().replace('\\', "/"),
+                fs::read_to_string(&path).unwrap(),
+            ));
+        }
+    }
+}
+
+fn sha256(text: &str) -> String {
+    let mut hex = String::new();
+    for byte in Sha256::digest(text.as_bytes()) {
+        write!(hex, "{byte:02x}").unwrap();
+    }
+    hex
+}
+
+/// The manifest: path to sha256.
+fn manifest(root: &Path) -> BTreeMap<String, String> {
+    fs::read_to_string(root.join(MANIFEST))
+        .unwrap_or_default()
+        .lines()
+        .map(|line| {
+            let (hash, path) = line.split_once("  ").expect("`<sha256>  <path>` lines");
+            (path.to_owned(), hash.to_owned())
+        })
+        .collect()
+}
+
+/// The generator's output over the source files on disk, taking the files the manifest names out of the sources
+/// so that an old committed copy cannot stand in for the generated one.
+fn generated(root: &Path, named: &BTreeMap<String, String>) -> BTreeMap<String, String> {
+    let mut files = Vec::new();
+    walk(root, &root.join("outputs"), &mut files);
+    let sources: Vec<(&str, &str)> = files
+        .iter()
+        .filter(|(path, _)| !named.contains_key(path))
+        .map(|(path, text)| (path.as_str(), text.as_str()))
+        .collect();
+    ccvs::generate_leaves(&sources).into_iter().collect()
+}
+
+#[test]
+fn generated_leaves_match_the_manifest() {
+    let root = Path::new(ccvs::STYLES_ROOT);
+    let named = manifest(root);
+    let made = generated(root, &named);
+    let hashes: BTreeMap<String, String> = made
+        .iter()
+        .map(|(path, text)| (path.clone(), sha256(text)))
+        .collect();
+    if std::env::var_os("CCVS_BLESS_LEAVES").is_some() {
+        let mut text = String::new();
+        for (path, hash) in &hashes {
+            writeln!(text, "{hash}  {path}").unwrap();
+        }
+        fs::write(root.join(MANIFEST), text).unwrap();
+        return;
+    }
+    assert!(
+        hashes.len() >= 100,
+        "only {} leaves generated",
+        hashes.len()
+    );
+    let missing: Vec<_> = named.keys().filter(|p| !hashes.contains_key(*p)).collect();
+    let extra: Vec<_> = hashes.keys().filter(|p| !named.contains_key(*p)).collect();
+    assert!(
+        missing.is_empty() && extra.is_empty(),
+        "manifest leaves not generated: {missing:?}; generated leaves not in the manifest: {extra:?}"
+    );
+    let changed: Vec<_> = hashes
+        .iter()
+        .filter(|(path, hash)| named[*path] != **hash)
+        .map(|(path, _)| path)
+        .collect();
+    assert!(
+        changed.is_empty(),
+        "generated leaves differ from the manifest: {changed:?}"
+    );
+}
+
+/// The embedded table carries every generated leaf, the same text.
+#[test]
+fn embedded_table_holds_the_generated_leaves() {
+    let root = Path::new(ccvs::STYLES_ROOT);
+    for (path, hash) in manifest(root) {
+        let text = ccvs::file(&path).unwrap_or_else(|| panic!("{path} is not embedded"));
+        assert_eq!(sha256(text), hash, "{path}");
+    }
+}
+
+/// A leaf file that the generator makes is not also committed: it would only repeat the generator, and
+/// hide a change of it.
+#[test]
+fn no_committed_file_repeats_a_generated_leaf() {
+    let root = Path::new(ccvs::STYLES_ROOT);
+    let repeated: Vec<_> = manifest(root)
+        .into_keys()
+        .filter(|path| root.join(path).exists())
+        .collect();
+    assert!(
+        repeated.is_empty(),
+        "committed leaves the generator makes: {repeated:?}"
+    );
+}
+
+/// A committed leaf file wins over the generator, and must really differ from it.
+#[test]
+fn committed_leaf_files_differ_from_the_generator() {
+    let root = Path::new(ccvs::STYLES_ROOT);
+    let named = manifest(root);
+    let mut files = Vec::new();
+    walk(root, &root.join("outputs"), &mut files);
+    // Without any leaf file, what would the generator make for each of the committed ones?
+    let leaf_file = |path: &str| {
+        let parts: Vec<&str> = path.split('/').collect();
+        let substyle = parts.get(4).copied();
+        substyle != Some("shared")
+            && (matches!(
+                parts[..],
+                [
+                    "outputs",
+                    "cvl",
+                    "cv" | "cl",
+                    _,
+                    _,
+                    _,
+                    _,
+                    "layout.toml" | "strings.toml"
+                ]
+            ) || matches!(
+                parts[..],
+                [
+                    "outputs",
+                    "cvl",
+                    "cv" | "cl",
+                    _,
+                    _,
+                    _,
+                    _,
+                    "typst",
+                    "cv.typ" | "cl.typ"
+                ]
+            ))
+    };
+    let sources: Vec<(&str, &str)> = files
+        .iter()
+        .filter(|(path, _)| !leaf_file(path))
+        .map(|(path, text)| (path.as_str(), text.as_str()))
+        .collect();
+    let would: BTreeMap<String, String> = ccvs::generate_leaves(&sources).into_iter().collect();
+    for (path, text) in &files {
+        if leaf_file(path) && !named.contains_key(path) {
+            if let Some(same) = would.get(path) {
+                assert_ne!(same, text, "{path} repeats what the generator makes");
+            }
+        }
+    }
+}

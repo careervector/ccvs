@@ -1,8 +1,13 @@
-//! Generates the table of embedded text style files (`.toml`, `.typ`, `.md`, `.json`, `.txt`).
-//! Binary assets (PDF, PNG, fonts) stay on disk next to the crate; see `STYLES_ROOT`.
+//! Generates the table of embedded text style files (`.toml`, `.typ`, `.md`, `.json`, `.txt`) and
+//! the leaf files the style generator makes (`src/leaves.rs`). Binary assets (PDF, PNG, fonts)
+//! stay on disk next to the crate; see `STYLES_ROOT`.
+use std::cmp::Ordering;
 use std::fmt::Write as _;
 use std::path::Path;
 use std::{env, fs};
+
+#[path = "src/leaves.rs"]
+mod leaves;
 
 fn walk(root: &Path, dir: &Path, out: &mut Vec<String>) {
     let mut entries: Vec<_> = fs::read_dir(dir)
@@ -28,6 +33,11 @@ fn walk(root: &Path, dir: &Path, out: &mut Vec<String>) {
     }
 }
 
+/// Path order as the directory walk has it: component by component.
+fn by_components(a: &str, b: &str) -> Ordering {
+    a.split('/').cmp(b.split('/'))
+}
+
 fn main() {
     let root = env::var("CARGO_MANIFEST_DIR").unwrap();
     let root = Path::new(&root);
@@ -36,10 +46,44 @@ fn main() {
         println!("cargo:rerun-if-changed={top}");
         walk(root, &root.join(top), &mut files);
     }
+    // The generated leaves: a pure function of the text files under `outputs/`.
+    let texts: Vec<(String, String)> = files
+        .iter()
+        .filter(|f| f.starts_with("outputs/"))
+        .map(|f| (f.clone(), fs::read_to_string(root.join(f)).unwrap()))
+        .collect();
+    let sources: Vec<(&str, &str)> = texts
+        .iter()
+        .map(|(path, text)| (path.as_str(), text.as_str()))
+        .collect();
+    let generated = leaves::generate(&sources);
+
+    enum Entry<'a> {
+        File(&'a str),
+        Generated(&'a str, &'a str),
+    }
+    let mut entries: Vec<(&str, Entry)> = files
+        .iter()
+        .map(|f| (f.as_str(), Entry::File(f)))
+        .chain(
+            generated
+                .iter()
+                .map(|(path, text)| (path.as_str(), Entry::Generated(path, text))),
+        )
+        .collect();
+    entries.sort_by(|a, b| by_components(a.0, b.0));
+
     let mut code = String::from("pub const EMBEDDED: &[(&str, &str)] = &[\n");
-    for f in &files {
-        let abs = root.join(f).to_str().unwrap().replace('\\', "/");
-        writeln!(code, "    ({f:?}, include_str!({abs:?})),").unwrap();
+    for (path, entry) in &entries {
+        match entry {
+            Entry::File(f) => {
+                let abs = root.join(f).to_str().unwrap().replace('\\', "/");
+                writeln!(code, "    ({path:?}, include_str!({abs:?})),").unwrap();
+            }
+            Entry::Generated(path, text) => {
+                writeln!(code, "    ({path:?}, {text:?}),").unwrap();
+            }
+        }
     }
     code.push_str("];\n");
     fs::write(
