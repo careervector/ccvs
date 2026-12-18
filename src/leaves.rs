@@ -11,7 +11,7 @@
 //!
 //! A template holds the text as it reads in the finished file, with named placeholders
 //! (`{{dir}}`, `{{substyle_dir}}`, `{{substyle}}`, `{{style}}`, `{{document}}`, `{{locale}}`,
-//! `{{language}}`, `{{country}}`, `{{region}}`, `{{label}}`). An unknown placeholder is an error.
+//! `{{language}}`, `{{country}}`, `{{region}}`). An unknown placeholder is an error.
 //! A `sys.inputs.at("key", default: "value")` that makes a line longer than [`WIDTH`] is broken
 //! over lines by [`wrap_line`], as the Typst formatter did for the files this replaces.
 //!
@@ -93,18 +93,6 @@ fn wrap_line(line: &str) -> String {
     format!("{head}\n{pad}  {key},\n{pad}  default: {default},\n{pad}){suffix}{newline}")
 }
 
-/// What the comment of a leaf calls its substyle.
-///
-/// The Harvard `d-plus` and `timeline` leaves have always said `aligned` (a copy error of the first
-/// files). It is kept so that every leaf stays byte for byte what it was; the next blessed change
-/// of the generator drops it.
-fn label(substyle: &str) -> &str {
-    match substyle {
-        "d-plus" | "timeline" => "aligned",
-        other => other,
-    }
-}
-
 /// Every leaf file that the sources leave out.
 ///
 /// `sources` is the repository-relative path (`/` separated) and the text of every source file
@@ -166,7 +154,6 @@ pub fn generate(sources: &[(&str, &str)]) -> Result<Vec<(String, String)>, Strin
                         ("language", language.to_owned()),
                         ("country", country.to_owned()),
                         ("region", country.to_ascii_uppercase()),
-                        ("label", label(substyle).to_owned()),
                     ],
                 };
                 let mut add = |name: String, text: String| {

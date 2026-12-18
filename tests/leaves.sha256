@@ -54,10 +54,10 @@ a8a11b549afeb370bb68ca941b39a093b1dfd5b6e4d329fc2f32217b1b506e98  outputs/cvl/cv
 af45c814014eece81101d449944016da94ef6027ad857e89b9ed57aa448ed4c9  outputs/cvl/cv/harvard/compact/en/ch/typst/cv.typ
 41f26cb2938c7310feb72bebe5ea637aa5855629219296080531be834074e4ac  outputs/cvl/cv/harvard/d-plus/de/ch/layout.toml
 65d68aec5e52189b0df68999ae1fce7a35db53448d21507955561845a9421f7a  outputs/cvl/cv/harvard/d-plus/de/ch/strings.toml
-aa7315aab50194abeea19db796cdd8413cb8551c9896826a724e2349f50cd855  outputs/cvl/cv/harvard/d-plus/de/ch/typst/cv.typ
+11cdb30366cfc327338610ba0990d369bae58e5cab11a00d81ce0c68ef25169a  outputs/cvl/cv/harvard/d-plus/de/ch/typst/cv.typ
 a8a11b549afeb370bb68ca941b39a093b1dfd5b6e4d329fc2f32217b1b506e98  outputs/cvl/cv/harvard/d-plus/en/ch/layout.toml
 2d54850f938a914891c581d9d03dd52ce96fa589bc65420129e990b8d9a0ecb5  outputs/cvl/cv/harvard/d-plus/en/ch/strings.toml
-1208639211dc7cec8693bbed10a751b0f244a64d7c8f1345c97a540b97cd909f  outputs/cvl/cv/harvard/d-plus/en/ch/typst/cv.typ
+2cd8d3406e428dbd68fb25eb4ffc8af56c9dc7a61bec22e1179bb2834718ddf4  outputs/cvl/cv/harvard/d-plus/en/ch/typst/cv.typ
 41f26cb2938c7310feb72bebe5ea637aa5855629219296080531be834074e4ac  outputs/cvl/cv/harvard/standard/de/ch/layout.toml
 65d68aec5e52189b0df68999ae1fce7a35db53448d21507955561845a9421f7a  outputs/cvl/cv/harvard/standard/de/ch/strings.toml
 60bb7650632384cde3d4335cd308e4fa35f2c4cd7af2d5b3dd97b9af05fb76e4  outputs/cvl/cv/harvard/standard/de/ch/typst/cv.typ
@@ -66,10 +66,10 @@ a8a11b549afeb370bb68ca941b39a093b1dfd5b6e4d329fc2f32217b1b506e98  outputs/cvl/cv
 0f8819b56217293d1da37f270b2ab599d43a8ee2c72c4b4fa93230932f94a69e  outputs/cvl/cv/harvard/standard/en/ch/typst/cv.typ
 41f26cb2938c7310feb72bebe5ea637aa5855629219296080531be834074e4ac  outputs/cvl/cv/harvard/timeline/de/ch/layout.toml
 65d68aec5e52189b0df68999ae1fce7a35db53448d21507955561845a9421f7a  outputs/cvl/cv/harvard/timeline/de/ch/strings.toml
-624397dfa0246a673f4e08cabee1ddd113183cb7b8f02818495953e2e747faeb  outputs/cvl/cv/harvard/timeline/de/ch/typst/cv.typ
+1f78df59c8b99f29fb121032596e6bab00977b0f1cefa730f885fc61d81ef6db  outputs/cvl/cv/harvard/timeline/de/ch/typst/cv.typ
 a8a11b549afeb370bb68ca941b39a093b1dfd5b6e4d329fc2f32217b1b506e98  outputs/cvl/cv/harvard/timeline/en/ch/layout.toml
 2d54850f938a914891c581d9d03dd52ce96fa589bc65420129e990b8d9a0ecb5  outputs/cvl/cv/harvard/timeline/en/ch/strings.toml
-144028d50952835e3def9c4e88ba7f366340f00e64faeb4d9d0fa4cbad92a45b  outputs/cvl/cv/harvard/timeline/en/ch/typst/cv.typ
+96a8aa87da3cd2d5ac0862191cf76010bad4419f1a47cffe57cf710a28ecdf49  outputs/cvl/cv/harvard/timeline/en/ch/typst/cv.typ
 41f26cb2938c7310feb72bebe5ea637aa5855629219296080531be834074e4ac  outputs/cvl/cv/modern/blue/de/ch/layout.toml
 276f3511e21b7d12d40e41b208cb8a9b8fe1f761a2a82a2ebe4dd5efac72dd39  outputs/cvl/cv/modern/blue/de/ch/strings.toml
 47c87fc1a2b340eeb7976f45771a8c1c420e50f4e8290bc3449aa5a1e8d553ed  outputs/cvl/cv/modern/blue/de/ch/typst/cv.typ
