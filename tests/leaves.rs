@@ -174,10 +174,11 @@ fn committed_leaf_files_differ_from_the_generator() {
         .collect();
     let would: BTreeMap<String, String> = ccvs::generate_leaves(&sources).into_iter().collect();
     for (path, text) in &files {
-        if leaf_file(path) && !named.contains_key(path) {
-            if let Some(same) = would.get(path) {
-                assert_ne!(same, text, "{path} repeats what the generator makes");
-            }
+        if leaf_file(path)
+            && !named.contains_key(path)
+            && let Some(same) = would.get(path)
+        {
+            assert_ne!(same, text, "{path} repeats what the generator makes");
         }
     }
 }

@@ -17,6 +17,9 @@
 //! result next to them; the same function can run at render time over any other file list. This
 //! file is also compiled into `build.rs` (`#[path]`), so it uses only `std`.
 
+// The entry points are written line by line from format strings; one allocation per line is the point.
+#![allow(clippy::format_push_string)]
+
 use std::collections::BTreeSet;
 
 /// The line width above which `sys.inputs.at(..)` is broken over several lines, as the Typst
@@ -94,7 +97,8 @@ fn input_at(indent: usize, prefix: &str, key: &str, default: &str, suffix: &str)
     )
 }
 
-/// The entry point of one leaf.
+/// The entry point of one leaf: the literal text of each shape, so it is long and flat on purpose.
+#[allow(clippy::too_many_lines)]
 fn entry_point(shape: Shape, leaf: &Leaf) -> String {
     let dir = leaf.dir();
     let locale = leaf.locale();
@@ -411,4 +415,77 @@ pub fn generate(sources: &[(&str, &str)]) -> Vec<(String, String)> {
     }
     out.sort();
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::generate;
+
+    fn sources<'a>(extra: &[(&'a str, &'a str)]) -> Vec<(&'a str, &'a str)> {
+        let mut files = vec![
+            (
+                "outputs/cvl/cv/modern/shared/en/ch/strings.toml",
+                "locale = \"en-ch\"\n",
+            ),
+            ("outputs/cvl/cv/modern/blue/substyle.toml", "[modern]\n"),
+            ("outputs/cvl/cv/modern/blue/en/ch/content.toml", ""),
+        ];
+        files.extend_from_slice(extra);
+        files
+    }
+
+    #[test]
+    fn a_substyle_gets_its_entry_point_strings_and_layout() {
+        let made = generate(&sources(&[]));
+        let paths: Vec<&str> = made.iter().map(|(p, _)| p.as_str()).collect();
+        assert_eq!(
+            paths,
+            [
+                "outputs/cvl/cv/modern/blue/en/ch/layout.toml",
+                "outputs/cvl/cv/modern/blue/en/ch/strings.toml",
+                "outputs/cvl/cv/modern/blue/en/ch/typst/cv.typ",
+            ]
+        );
+        assert_eq!(made[1].1, "locale = \"en-ch\"\n");
+        assert_eq!(
+            made[0].1,
+            "[text]\nlang = \"en\"\nregion = \"CH\"\ndirection = \"ltr\"\n"
+        );
+        assert!(made[2].1.contains("modern/blue/en/ch/content.toml"));
+    }
+
+    #[test]
+    fn a_file_in_the_sources_wins() {
+        let made = generate(&sources(&[(
+            "outputs/cvl/cv/modern/blue/en/ch/layout.toml",
+            "own\n",
+        )]));
+        assert!(made.iter().all(|(p, _)| !p.ends_with("layout.toml")));
+    }
+
+    #[test]
+    fn no_content_or_no_substyle_file_means_no_leaf() {
+        let mut files = sources(&[("outputs/cvl/cv/modern/src/en/ch/content.toml", "")]);
+        files.retain(|(p, _)| !p.ends_with("blue/en/ch/content.toml"));
+        assert_eq!(generate(&files), []);
+    }
+
+    #[test]
+    fn a_style_without_a_shape_is_left_alone() {
+        let files = [
+            ("outputs/cvl/cv/new/shared/en/ch/strings.toml", ""),
+            ("outputs/cvl/cv/new/a/substyle.toml", ""),
+            ("outputs/cvl/cv/new/a/en/ch/content.toml", ""),
+        ];
+        assert_eq!(generate(&files), []);
+    }
+
+    #[test]
+    fn long_inputs_break_over_lines_at_120_columns() {
+        let short = super::input_at(0, "#let a = ", "k", "/x", "");
+        assert_eq!(short, "#let a = sys.inputs.at(\"k\", default: \"/x\")\n");
+        let long = super::input_at(2, "a: ", "k", &"x".repeat(120), ",");
+        assert_eq!(long.lines().count(), 4);
+        assert!(long.ends_with("  ),\n"));
+    }
 }

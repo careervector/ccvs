@@ -52,14 +52,24 @@ outputs/cvl/
 
 Each substyle directory also has substyle.toml. Empty substyle slots appear
 only in their style.toml and have no directory.
-Each <leaf> contains:
-├── content.toml                         # wording reference, metadata, exceptions
-├── strings.toml                         # translated labels and chrome
-├── layout.toml                          # locale-specific layout and text settings
-├── typst/{cv|cl}.typ                     # engine entry point with input defaults
+Each <leaf> is what git keeps of it plus what the crate generates:
+```text
+├── content.toml                         # wording reference, metadata, exceptions (in git)
+├── strings.toml                         # generated: the style's shared/<language>/<country>/strings.toml
+├── layout.toml                          # generated: the locale's text settings (in git only where a substyle differs)
+├── typst/{cv|cl}.typ                     # generated: engine entry point with input defaults
 ├── pdf/{cv-N|cl}.pdf                     # checked-in outputs
 └── preview/*.png                        # actual rendered pages
 ```
+
+The generated files are not committed. `src/leaves.rs` makes them from the substyle's path and the
+style's shared parts (`<style>/shared/<language>/<country>/strings.toml`): `build.rs` embeds them
+next to the other text files, so `ccvs::file` returns them, and `ccvs::generate_leaves` makes them
+for any file list (the showcase renderer uses it). A file that is committed in a leaf directory
+wins over the generated one; keep one only where a substyle really differs (Cluster D+ and
+timeline carry their own `layout.toml`). `tests/leaves.sha256` holds the sha256 of every generated
+file; a generator change that alters a leaf fails `cargo test` until the manifest is blessed
+(`CCVS_BLESS_LEAVES=1 cargo test --test leaves`) and committed with it.
 
 There is no universal `src/`, column layout, font, shape or paragraph model.
 Each style owns these choices. A substyle varies a design within its parent;

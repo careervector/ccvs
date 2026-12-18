@@ -9,6 +9,11 @@ use std::{env, fs};
 #[path = "src/leaves.rs"]
 mod leaves;
 
+enum Entry<'a> {
+    File(&'a str),
+    Generated(&'a str, &'a str),
+}
+
 fn walk(root: &Path, dir: &Path, out: &mut Vec<String>) {
     let mut entries: Vec<_> = fs::read_dir(dir)
         .unwrap()
@@ -58,10 +63,6 @@ fn main() {
         .collect();
     let generated = leaves::generate(&sources);
 
-    enum Entry<'a> {
-        File(&'a str),
-        Generated(&'a str, &'a str),
-    }
     let mut entries: Vec<(&str, Entry)> = files
         .iter()
         .map(|f| (f.as_str(), Entry::File(f)))
@@ -71,7 +72,13 @@ fn main() {
                 .map(|(path, text)| (path.as_str(), Entry::Generated(path, text))),
         )
         .collect();
-    entries.sort_by(|a, b| by_components(a.0, b.0));
+    // `outputs` first, then `.agent/typst`, each in path order, as the directory walk lists them.
+    entries.sort_by(|a, b| {
+        let tree = |path: &str| !path.starts_with("outputs/");
+        tree(a.0)
+            .cmp(&tree(b.0))
+            .then_with(|| by_components(a.0, b.0))
+    });
 
     let mut code = String::from("pub const EMBEDDED: &[(&str, &str)] = &[\n");
     for (path, entry) in &entries {

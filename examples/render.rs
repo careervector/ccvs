@@ -8,6 +8,9 @@
 //! holds (`cv-<pages>.pdf`, `cl.pdf`); a new leaf renders the page count its `content.toml`
 //! names. The previews go to `preview/<stem>-<page>.png` at 144 dpi.
 //!
+//! The leaves' entry points, strings and layouts are not files in the repository: the style generator
+//! (`ccvs::generate_leaves`) makes them and they travel with each compile request.
+//!
 //! The engine is the one the products use (ctyp: the document fonts, the correspondence
 //! packages and `@local/ccvl` from `.agent/typst`), with this repository as the project root,
 //! so the leaves' input defaults (`/inputs/profile.toml`, `/inputs/assets`) apply unchanged. The
@@ -235,7 +238,7 @@ fn render(
         CompileRequest::new(entry).binary_file("cv.json", MANIFEST.as_bytes().to_vec());
     // The generated leaves are not files in the repository: they come with the request.
     for (path, text) in generated {
-        request = if path.ends_with(".typ") {
+        request = if Path::new(path).extension().is_some_and(|e| e == "typ") {
             request.source_file(format!("/{path}"), text.clone())
         } else {
             request.binary_file(format!("/{path}"), text.clone().into_bytes())
