@@ -188,3 +188,66 @@ fn committed_leaf_files_differ_from_the_generator() {
         }
     }
 }
+
+/// A style of `outputs/cvl` that has substyles has a template for its entry point, and every leaf that has a
+/// `content.toml` ends up with an entry point, strings and a layout: nothing is skipped silently.
+#[test]
+fn every_style_with_substyles_has_a_template_and_every_leaf_is_complete() {
+    let root = Path::new(ccvs::STYLES_ROOT);
+    let mut files = Vec::new();
+    walk(root, &root.join("outputs"), &mut files);
+    let sources: Vec<(&str, &str)> = files
+        .iter()
+        .map(|(path, text)| (path.as_str(), text.as_str()))
+        .collect();
+    let made: BTreeMap<String, String> = ccvs::generate_leaves(&sources)
+        .unwrap()
+        .into_iter()
+        .collect();
+    let has = |path: &str| made.contains_key(path) || files.iter().any(|(p, _)| p == path);
+    let mut styles = 0;
+    let mut leaves = 0;
+    for (path, _) in &files {
+        let parts: Vec<&str> = path.split('/').collect();
+        // outputs/cvl/<document>/<style>/<substyle>/substyle.toml
+        let [
+            "outputs",
+            "cvl",
+            document @ ("cv" | "cl"),
+            style,
+            substyle,
+            "substyle.toml",
+        ] = parts[..]
+        else {
+            continue;
+        };
+        if substyle == "shared" {
+            continue;
+        }
+        let style_dir = format!("outputs/cvl/{document}/{style}");
+        assert!(
+            has(&format!("{style_dir}/leaf.typ.tmpl")),
+            "{style_dir} has substyles but no leaf.typ.tmpl"
+        );
+        styles += 1;
+        for (content, _) in &files {
+            let Some(leaf) = content
+                .strip_prefix(&format!("{style_dir}/{substyle}/"))
+                .and_then(|rest| rest.strip_suffix("/content.toml"))
+            else {
+                continue;
+            };
+            for name in [
+                format!("typst/{document}.typ"),
+                "strings.toml".to_owned(),
+                "layout.toml".to_owned(),
+            ] {
+                let file = format!("{style_dir}/{substyle}/{leaf}/{name}");
+                assert!(has(&file), "{file} is neither committed nor generated");
+            }
+            leaves += 1;
+        }
+    }
+    assert!(styles >= 17, "only {styles} substyles checked");
+    assert!(leaves >= 34, "only {leaves} leaves checked");
+}
