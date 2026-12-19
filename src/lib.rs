@@ -258,6 +258,29 @@ mod tests {
                 .collect()
         }
 
+        /// Cluster's pages 2 to 4 are Harvard's continuation, so Cluster declares Harvard's
+        /// layout contract and the frozen measurement budgets that go with it: the build then
+        /// validates Cluster's pages like Harvard's.
+        #[test]
+        fn cluster_declares_harvards_layout_contract() {
+            let harvard = table("outputs/cvl/cv/harvard/contract.toml");
+            let cluster = table("outputs/cvl/cv/cluster/contract.toml");
+            for key in [
+                "layout_contract",
+                "presets",
+                "summary_lines",
+                "summary_fill",
+                "last_line_maximum",
+            ] {
+                assert_eq!(
+                    cluster.get(key),
+                    harvard.get(key),
+                    "cluster contract `{key}` must equal Harvard's"
+                );
+                assert!(cluster.get(key).is_some(), "cluster has no `{key}`");
+            }
+        }
+
         #[test]
         fn pages_are_numbered_one_to_four() {
             for locale in LOCALES {
