@@ -25,12 +25,12 @@ checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
 name = "ccvs"
-version = "0.1.7"
+version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ecab22df924e0512f3f11d8eff342551823d53a1fbbc01e88aebfff554a2743"
+checksum = "7f6cd2be127f308a2cdd76ccb324479e6dab2fd106aa14a59fcbb416f40c1328"
 dependencies = [
  "anyhow",
- "cletter",
+ "ctyp",
  "regex",
  "serde_json",
  "toml",
@@ -78,6 +78,15 @@ checksum = "1df2b74be57665828aeef4812d2446541150c61a9c3c2fee3b279e817c44c1ff"
 dependencies = [
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "ctyp"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8a8f64bd7be8936516cb0ad12c70b76b7f2a4ad8adc02621851df925de05519b"
+dependencies = [
+ "cletter",
 ]
 
 [[package]]
