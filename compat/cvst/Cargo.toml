@@ -19,6 +19,6 @@ categories = ["template-engine"]
 maintenance = { status = "deprecated" }
 
 [dependencies]
-ccvs = "0.1.7"
+ccvs = "0.2.0"
 
 [workspace]
