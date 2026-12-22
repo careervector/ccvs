@@ -17,7 +17,10 @@
 # The leaves read the owner's profile and signature from inputs/ (git-ignored, kept outside the
 # repository's history); copy them from the owner's CareerVector workspace (inputs/profile.toml,
 # inputs/assets/images/signatures/signature.png) before the first round.
+#
+# CCVS_DEPLOY_SECRETS names the sops file holding careervector_workers_deploy_token and account_id.
 set -euo pipefail
+: "${CCVS_DEPLOY_SECRETS:?set it to the sops file holding the deploy token and account id}"
 repo="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$repo"
 
@@ -37,7 +40,7 @@ fi
 git push --quiet origin HEAD:main
 
 node .agent/site/build.mjs
-token="$(sops --decrypt "$HOME/agents/knowledge/secrets/cloudflare.yml" | yq -r '.careervector_workers_deploy_token')"
-account="$(sops --decrypt "$HOME/agents/knowledge/secrets/cloudflare.yml" | yq -r '.account_id')"
+token="$(sops --decrypt "$CCVS_DEPLOY_SECRETS" | yq -r '.careervector_workers_deploy_token')"
+account="$(sops --decrypt "$CCVS_DEPLOY_SECRETS" | yq -r '.account_id')"
 (cd target/site && CLOUDFLARE_API_TOKEN="$token" CLOUDFLARE_ACCOUNT_ID="$account" wrangler deploy)
 echo "live: https://ccvs.corbet.ch/compare/ ($(git rev-parse --short HEAD); every Cloudflare location within about a minute)"
